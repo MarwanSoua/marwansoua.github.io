@@ -77,7 +77,7 @@
         "name": "C#",
         "tier": 1,
         "diameterPx": 55,
-        "logo": null,
+        "logo": "assets/icons/technologies/csharp.svg",
         "short": "C#",
         "description": "Langage utilisé dans les projets Unity.",
         "projects": [
@@ -187,7 +187,7 @@
         "tier": 3,
         "diameterPx": 35,
         "logo": null,
-        "short": "AI",
+        "short": "V5",
         "description": "Logiciel de conception et de modélisation assistées par ordinateur.",
         "projects": [
           3
@@ -198,7 +198,7 @@
         "tier": 3,
         "diameterPx": 35,
         "logo": null,
-        "short": "V5",
+        "short": "AI",
         "description": "Outil de génération de contenus 3D assistée par IA.",
         "projects": []
       },
@@ -224,7 +224,7 @@
         "name": "MATLAB",
         "tier": 4,
         "diameterPx": 35,
-        "logo": null,
+        "logo": "assets/icons/technologies/matlab.svg",
         "short": "MAT",
         "description": "Environnement de calcul numérique et d'analyse de données.",
         "projects": []

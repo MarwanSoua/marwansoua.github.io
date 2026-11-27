@@ -37,3 +37,6 @@ html.tech-modal-open{overflow:hidden}
 @media(max-width:640px){#view-home .neuro-node .planet-hint{font-size:9px;max-width:150px} .tech-field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tech-satellite{min-width:0}.tech-name{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.tech-ball{transition:none;rotate:0deg}}
 @media print{.home-technologies,#tech-dialog{display:none!important}}
+
+.tech-ball img[hidden]{display:none!important}
+#view-home.flight-enabled .tech-satellite:focus-visible{outline-offset:5px}
