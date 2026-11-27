@@ -3,11 +3,12 @@ const data=[{"name":"Unreal Engine","tier":1,"diameterPx":55,"logo":"assets/icon
 const home=document.querySelector('#view-home'),field=document.querySelector('#tech-field'),dialog=document.querySelector('#tech-dialog');
 const buttons=[...field.querySelectorAll('.tech-satellite')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
+let parallax={x:0,y:0};
 let frame=0,last=0,pointer=null,flight=false,trigger=null,layoutTimer=0,obstacles=[],bounds={w:0,h:0},lastMeasure=0,visible=true;
 const bodies=buttons.map((el,i)=>{const angle=(i*2.39996)%6.283;const speed=11+(i%7)*2.5;return {el,x:0,y:0,r:data[i].diameterPx*.6,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,speed,frozen:false}});
 const isHome=()=>home.classList.contains('active');
 function measure(){const h=home.getBoundingClientRect();bounds={w:h.width,h:h.height};obstacles=[...home.querySelectorAll('.eyebrow,h1,.pitch,.explain,.neuro-hub,.neuro-node,.planet-hint,.tech-caption')].filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return{x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}});return h}
-function render(){for(const [i,b] of bodies.entries()){b.el.style.setProperty('--x',(b.x-data[i].diameterPx/2).toFixed(1)+'px');b.el.style.setProperty('--y',(b.y-data[i].diameterPx/2).toFixed(1)+'px')}}
+function render(){const px=pointer?(pointer.x/(bounds.w||1)-.5)*2:0,py=pointer?(pointer.y/(bounds.h||1)-.5)*2:0;parallax.x+=(Math.max(-1,Math.min(1,px))-parallax.x)*.06;parallax.y+=(Math.max(-1,Math.min(1,py))-parallax.y)*.06;for(const [i,b] of bodies.entries()){const depth=(5-data[i].tier)*.7;if(!b.frozen||b.ox===undefined){b.ox=parallax.x*depth;b.oy=parallax.y*depth}const offsetX=b.ox,offsetY=b.oy;b.el.style.setProperty('--x',(b.x-data[i].diameterPx/2+offsetX).toFixed(1)+'px');b.el.style.setProperty('--y',(b.y-data[i].diameterPx/2+offsetY).toFixed(1)+'px');b.el.classList.toggle('label-above',b.y>bounds.h-70);b.el.style.setProperty('--label-shift',Math.max(-65,Math.min(65,b.x-Math.max(76,Math.min(bounds.w-76,b.x))))+'px')}}
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;pointer=null}
 function tick(t){frame=0;if(!flight||!visible||!isHome()||document.hidden||dialog.open)return;if(t-lastMeasure>200){measure();lastMeasure=t}const dt=last?(t-last)/1000:0;last=t;physicsStep(bodies,bounds,obstacles,pointer,dt);for(const [i,b] of bodies.entries())if(!b.frozen)b.el.style.setProperty('--spin',(Math.sin(t/2600+i)*9).toFixed(1)+'deg');render();frame=requestAnimationFrame(tick)}
 function start(){if(!frame&&flight&&visible&&isHome()&&!document.hidden&&!dialog.open){last=0;frame=requestAnimationFrame(tick)}}

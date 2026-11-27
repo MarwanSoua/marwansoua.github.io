@@ -22,7 +22,14 @@ export function physicsStep(bodies, bounds, obstacles, pointer, dt) {
 }
 
 export function placeBodies(bodies,bounds,obstacles){
- const placed=[]; const sorted=[...bodies].sort((a,b)=>b.r-a.r);
- for(const b of sorted){let found=false;const r=b.r;for(let y=r+8;y<=bounds.h-r-8&&!found;y+=15){for(let x=r+8;x<=bounds.w-r-8;x+=15){if(obstacles.some(o=>x>o.x-r-8&&x<o.x+o.w+r+8&&y>o.y-r-8&&y<o.y+o.h+r+8))continue;if(placed.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+r+8))continue;b.x=x;b.y=y;placed.push(b);found=true;break}}if(!found)return false}
- return true;
+ const placed=[],sorted=[...bodies].sort((a,b)=>b.r-a.r);
+ for(const b of sorted){const r=b.r;let best=null,bestScore=-Infinity;
+   for(let y=r+10;y<=bounds.h-r-10;y+=18)for(let x=r+10;x<=bounds.w-r-10;x+=18){
+     if(obstacles.some(o=>x>o.x-r-10&&x<o.x+o.w+r+10&&y>o.y-r-10&&y<o.y+o.h+r+10))continue;
+     if(placed.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+r+10))continue;
+     const score=placed.length?Math.min(...placed.map(p=>Math.hypot(p.x-x,p.y-y))):Math.min(x,bounds.w-x,y,bounds.h-y);
+     if(score>bestScore){bestScore=score;best={x,y}}
+   }
+   if(!best)return false;Object.assign(b,best);placed.push(b);
+ }return true;
 }

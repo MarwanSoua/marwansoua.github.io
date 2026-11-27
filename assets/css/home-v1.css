@@ -40,3 +40,9 @@ html.tech-modal-open{overflow:hidden}
 
 .tech-ball img[hidden]{display:none!important}
 #view-home.flight-enabled .tech-satellite:focus-visible{outline-offset:5px}
+
+#view-home.flight-enabled{min-height:800px}
+#view-home.flight-enabled .tech-name{transform:translateX(calc(-50% - var(--label-shift,0px)))}
+#view-home.flight-enabled .tech-satellite.label-above .tech-name{top:auto;bottom:calc(100% + 7px)}
+body.cursor-enabled #tech-dialog,body.cursor-enabled #tech-dialog *{cursor:auto}
+body.cursor-enabled #tech-dialog button{cursor:pointer}
