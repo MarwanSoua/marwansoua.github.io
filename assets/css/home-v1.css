@@ -46,3 +46,14 @@ html.tech-modal-open{overflow:hidden}
 #view-home.flight-enabled .tech-satellite.label-above .tech-name{top:auto;bottom:calc(100% + 7px)}
 body.cursor-enabled #tech-dialog,body.cursor-enabled #tech-dialog *{cursor:auto}
 body.cursor-enabled #tech-dialog button{cursor:pointer}
+
+/* V1.1.1 — labels outside the planetary system, not over the central sun. */
+@media(min-width:681px){
+ #view-home .neuro-nav{margin-top:66px;margin-bottom:62px}
+ #view-home .neuro-node .planet-hint{top:calc(100% + 9px);bottom:auto;max-width:132px;width:max-content;box-sizing:border-box;line-height:1.3;padding:4px 7px}
+ #view-home .neuro-node:is([data-view="profil"],[data-view="projets"],[data-view="contact"]) .planet-hint{top:auto;bottom:calc(100% + 9px)}
+}
+@media(max-width:680px){
+ #view-home .neuro-nav{row-gap:62px;padding-bottom:48px}
+ #view-home .neuro-node .planet-hint{top:calc(100% + 7px);bottom:auto;max-width:125px;width:max-content;box-sizing:border-box;line-height:1.3}
+}

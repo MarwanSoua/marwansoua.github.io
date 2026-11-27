@@ -1,8 +1,23 @@
+export function steerOrbit(b,pointer,dt){
+ if(!pointer)return;
+ const dx=b.x-pointer.x,dy=b.y-pointer.y,d=Math.hypot(dx,dy);
+ if(d>=440)return;
+ const fallbackAngle=Math.atan2(b.vy,b.vx);
+ const nx=d>.01?dx/d:Math.cos(fallbackAngle),ny=d>.01?dy/d:Math.sin(fallbackAngle);
+ const radius=220+Math.max(0,Math.min(60,(b.r-21)*5));
+ const tangent=18+Math.max(0,Math.min(8,((b.speed||16)-11)*.55));
+ const radial=Math.max(-15,Math.min(20,(radius-d)*.10));
+ const fade=Math.min(1,Math.max(0,(440-d)/95));
+ const blend=1-Math.exp(-dt*1.35*fade);
+ const vx=nx*radial-ny*tangent,vy=ny*radial+nx*tangent;
+ b.vx+=(vx-b.vx)*blend;b.vy+=(vy-b.vy)*blend;
+}
+
 export function physicsStep(bodies, bounds, obstacles, pointer, dt) {
  const margin=7; const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));dt=clamp(dt,0,.033);
  for(const b of bodies){
    if(b.frozen)continue;
-   if(pointer){const dx=pointer.x-b.x,dy=pointer.y-b.y,d=Math.hypot(dx,dy);if(d>0.1&&d<165){const f=72*(1-d/165)**2;b.vx+=dx/d*f*dt;b.vy+=dy/d*f*dt;}}
+   steerOrbit(b,pointer,dt);
    const speed=Math.hypot(b.vx,b.vy)||1; const target=b.speed||16; const newSpeed=clamp(speed+(target-speed)*dt*.65,7,38);b.vx*=newSpeed/speed;b.vy*=newSpeed/speed;b.x+=b.vx*dt;b.y+=b.vy*dt;
  }
  function constrain(b){
