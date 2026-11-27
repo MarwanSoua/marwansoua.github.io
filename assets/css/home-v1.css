@@ -1,0 +1,39 @@
+/* V1.1 — isolated Home styles; old project/profile layout is unchanged. */
+#view-home{position:relative;isolation:isolate;overflow:hidden}
+#view-home .home-hero{position:relative;max-width:1280px;padding-inline:22px}
+#view-home .pitch{max-width:680px}
+#view-home .neuro-node .planet-hint{opacity:1;transform:translate(-50%,0);bottom:-28px;font-size:10px;max-width:190px;white-space:normal;width:max-content;text-align:center}
+#view-home .neuro-nav{margin-bottom:30px}
+.home-technologies{margin:14px auto 24px;max-width:1000px}
+.tech-caption{font-size:11px;color:#aebed5;letter-spacing:.07em}
+.tech-field{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;padding:12px 0}
+.tech-satellite{font:inherit;color:#eef4ff;background:transparent;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:64px;min-height:64px;padding:4px;cursor:pointer;touch-action:manipulation}
+.tech-ball{width:var(--diameter);height:var(--diameter);box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 33% 26%,#54647d,#263953 42%,#0b1729 83%);border:1px solid #637b9d;box-shadow:inset 3px 3px 8px #ffffff20,0 2px 9px #0008;transition:scale .2s,box-shadow .2s,border-color .2s;rotate:var(--spin,0deg)}
+.tech-ball img{width:57%;height:57%;object-fit:contain}
+.tech-mark{font:600 clamp(9px,1vw,12px)/1 'IBM Plex Mono',monospace;white-space:nowrap;color:#fff}
+.tech-mark[hidden]{display:none}
+.tech-name{font:500 11px/1.3 'Inter',sans-serif;text-align:center;color:#dbe7fa;max-width:110px}
+.tech-satellite:is(:hover,:focus-visible) .tech-ball{scale:1.2;border-color:#f2a93b;box-shadow:0 0 18px #f2a93baa,inset 2px 2px 6px #ffffff30}
+.tech-satellite:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+#view-home.flight-enabled .home-hero{position:static}
+#view-home.flight-enabled .home-technologies{position:static}
+#view-home.flight-enabled .tech-field{position:absolute;inset:0;z-index:4;pointer-events:none;display:block;padding:0;margin:0;overflow:visible}
+#view-home.flight-enabled .tech-satellite{position:absolute;left:0;top:0;width:var(--diameter);height:var(--diameter);min-width:0;min-height:0;padding:0;pointer-events:auto;transform:translate3d(var(--x,0px),var(--y,0px),0);will-change:transform;z-index:1}
+#view-home.flight-enabled .tech-satellite:is(:hover,:focus-visible){z-index:2}
+#view-home.flight-enabled .tech-name{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:max-content;max-width:150px;background:#0a1424;color:#fff;border:1px solid #f2a93b;padding:4px 7px;border-radius:6px;opacity:0;pointer-events:none}
+#view-home.flight-enabled .tech-satellite:is(:hover,:focus-visible) .tech-name{opacity:1}
+#tech-dialog{position:fixed;max-width:min(480px,calc(100% - 32px));width:100%;box-sizing:border-box;background:#101b33;color:#edf3ff;border:1px solid #f2a93b;border-radius:16px;padding:0;box-shadow:0 20px 80px #000a}
+#tech-dialog::backdrop{background:#020811ce}
+.tech-dialog-inner{position:relative;padding:28px;text-align:left}
+.tech-dialog-eyebrow{color:#f2a93b;font-size:12px}
+#tech-dialog-title{margin:8px 24px 12px 0;font-size:25px;color:#fff}
+#tech-dialog-description,#tech-dialog-projects{color:#c3cee0;font-size:15px}
+#tech-dialog-projects{margin:20px 0}
+#tech-dialog-projects button,.tech-close-bottom{display:block;border:1px solid #516786;border-radius:8px;background:#1b304e;color:#fff;padding:9px 12px;margin:8px 0;font:inherit;cursor:pointer;text-align:left}
+.tech-close-bottom{border-color:#f2a93b;color:#f2a93b}
+.tech-close{position:absolute;right:12px;top:12px;border:0;background:transparent;color:#fff;font:28px/1 sans-serif;cursor:pointer;padding:4px 8px}
+#tech-dialog button:focus-visible{outline:2px solid #f2a93b;outline-offset:3px}
+html.tech-modal-open{overflow:hidden}
+@media(max-width:640px){#view-home .neuro-node .planet-hint{font-size:9px;max-width:150px} .tech-field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tech-satellite{min-width:0}.tech-name{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.tech-ball{transition:none;rotate:0deg}}
+@media print{.home-technologies,#tech-dialog{display:none!important}}

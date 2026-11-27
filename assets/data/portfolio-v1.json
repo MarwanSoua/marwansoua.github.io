@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "V1.0",
+  "release": "V1.1",
   "home": {
     "title": "Ingénieur développeur — VR, XR et solutions immersives",
     "intro": "De la conception à la validation technique, je développe des solutions immersives sous Unreal Engine et Unity, associant réalité virtuelle, simulation interactive en temps réel, programmation C++ et C#, optimisation des performances et intégration de systèmes de tracking.",
@@ -41,97 +41,202 @@
       {
         "name": "Unreal Engine",
         "tier": 1,
-        "diameterPx": 55
+        "diameterPx": 55,
+        "logo": "assets/icons/technologies/unrealengine.svg",
+        "short": "UE",
+        "description": "Moteur temps réel pour concevoir des scènes interactives et des simulations.",
+        "projects": [
+          1,
+          3
+        ]
       },
       {
         "name": "Unity",
         "tier": 1,
-        "diameterPx": 55
+        "diameterPx": 55,
+        "logo": "assets/icons/technologies/unity.svg",
+        "short": "U",
+        "description": "Moteur de développement pour scènes interactives et animation d'avatars.",
+        "projects": [
+          2,
+          4
+        ]
       },
       {
         "name": "C++",
         "tier": 1,
-        "diameterPx": 55
+        "diameterPx": 55,
+        "logo": "assets/icons/technologies/cplusplus.svg",
+        "short": "C++",
+        "description": "Langage utilisé pour la programmation de fonctionnalités sous Unreal Engine.",
+        "projects": [
+          1
+        ]
       },
       {
         "name": "C#",
         "tier": 1,
-        "diameterPx": 55
+        "diameterPx": 55,
+        "logo": null,
+        "short": "C#",
+        "description": "Langage utilisé dans les projets Unity.",
+        "projects": [
+          2
+        ]
       },
       {
         "name": "Blueprints",
         "tier": 1,
-        "diameterPx": 55
+        "diameterPx": 55,
+        "logo": null,
+        "short": "BP",
+        "description": "Système de programmation visuelle d'Unreal Engine.",
+        "projects": [
+          1
+        ]
       },
       {
         "name": "HTC Vive",
         "tier": 2,
-        "diameterPx": 45
+        "diameterPx": 45,
+        "logo": "assets/icons/technologies/htcvive.svg",
+        "short": "VIVE",
+        "description": "Écosystème de casques et équipements de réalité virtuelle.",
+        "projects": [
+          1
+        ]
       },
       {
         "name": "SteamVR",
         "tier": 2,
-        "diameterPx": 45
+        "diameterPx": 45,
+        "logo": null,
+        "short": "SVR",
+        "description": "Environnement d'exécution et de gestion du matériel VR.",
+        "projects": [
+          1
+        ]
       },
       {
         "name": "OpenXR",
         "tier": 2,
-        "diameterPx": 45
+        "diameterPx": 45,
+        "logo": null,
+        "short": "XR",
+        "description": "Standard d'interopérabilité pour les applications XR.",
+        "projects": []
       },
       {
         "name": "Vive Trackers",
         "tier": 2,
-        "diameterPx": 45
+        "diameterPx": 45,
+        "logo": null,
+        "short": "VT",
+        "description": "Capteurs de suivi de position et d'orientation.",
+        "projects": [
+          1,
+          2
+        ]
       },
       {
         "name": "Leap Motion",
         "tier": 2,
-        "diameterPx": 45
+        "diameterPx": 45,
+        "logo": null,
+        "short": "LM",
+        "description": "Dispositif de suivi optique des mains.",
+        "projects": [
+          2
+        ]
       },
       {
         "name": "Blender",
         "tier": 3,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": "assets/icons/technologies/blender.svg",
+        "short": "B",
+        "description": "Logiciel de création et de modélisation 3D.",
+        "projects": [
+          3
+        ]
       },
       {
         "name": "Vicon Nexus",
         "tier": 3,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": null,
+        "short": "VN",
+        "description": "Logiciel d'acquisition et de traitement de données de capture du mouvement.",
+        "projects": [
+          4
+        ]
       },
       {
         "name": "Autodesk MotionBuilder",
         "tier": 3,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": null,
+        "short": "MB",
+        "description": "Logiciel d'animation et de traitement du mouvement.",
+        "projects": [
+          4
+        ]
       },
       {
         "name": "CATIA V5",
         "tier": 3,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": null,
+        "short": "AI",
+        "description": "Logiciel de conception et de modélisation assistées par ordinateur.",
+        "projects": [
+          3
+        ]
       },
       {
         "name": "Meshy AI",
         "tier": 3,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": null,
+        "short": "V5",
+        "description": "Outil de génération de contenus 3D assistée par IA.",
+        "projects": []
       },
       {
         "name": "Mixamo",
         "tier": 3,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": null,
+        "short": "MX",
+        "description": "Service d'animation et de rigging de personnages.",
+        "projects": []
       },
       {
         "name": "Python",
         "tier": 4,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": "assets/icons/technologies/python.svg",
+        "short": "PY",
+        "description": "Langage de programmation et d'analyse de données.",
+        "projects": []
       },
       {
         "name": "MATLAB",
         "tier": 4,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": null,
+        "short": "MAT",
+        "description": "Environnement de calcul numérique et d'analyse de données.",
+        "projects": []
       },
       {
         "name": "GitHub",
         "tier": 4,
-        "diameterPx": 35
+        "diameterPx": 35,
+        "logo": "assets/icons/technologies/github.svg",
+        "short": "GH",
+        "description": "Plateforme d'hébergement de code et de gestion de versions.",
+        "projects": []
       }
     ],
     "satelliteHoverScale": 1.2
