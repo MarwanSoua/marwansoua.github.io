@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "release": "V1.0",
+  "home": {
+    "title": "Ingénieur développeur — VR, XR et solutions immersives",
+    "intro": "De la conception à la validation technique, je développe des solutions immersives sous Unreal Engine et Unity, associant réalité virtuelle, simulation interactive en temps réel, programmation C++ et C#, optimisation des performances et intégration de systèmes de tracking.",
+    "availability": "OUVERT AUX PROJETS ET COLLABORATIONS",
+    "navigation": [
+      {
+        "id": "profil",
+        "label": "Profil",
+        "subtitle": "Mon univers professionnel"
+      },
+      {
+        "id": "projets",
+        "label": "Projets",
+        "subtitle": "Réalisations immersives"
+      },
+      {
+        "id": "competences",
+        "label": "Compétences",
+        "subtitle": "Savoir-faire & technologies"
+      },
+      {
+        "id": "formations",
+        "label": "Formations",
+        "subtitle": "Formation & perfectionnement"
+      },
+      {
+        "id": "cv",
+        "label": "CV",
+        "subtitle": "Mon CV en PDF"
+      },
+      {
+        "id": "contact",
+        "label": "Contact",
+        "subtitle": "Projets & collaborations"
+      }
+    ],
+    "satellites": [
+      {
+        "name": "Unreal Engine",
+        "tier": 1,
+        "diameterPx": 55
+      },
+      {
+        "name": "Unity",
+        "tier": 1,
+        "diameterPx": 55
+      },
+      {
+        "name": "C++",
+        "tier": 1,
+        "diameterPx": 55
+      },
+      {
+        "name": "C#",
+        "tier": 1,
+        "diameterPx": 55
+      },
+      {
+        "name": "Blueprints",
+        "tier": 1,
+        "diameterPx": 55
+      },
+      {
+        "name": "HTC Vive",
+        "tier": 2,
+        "diameterPx": 45
+      },
+      {
+        "name": "SteamVR",
+        "tier": 2,
+        "diameterPx": 45
+      },
+      {
+        "name": "OpenXR",
+        "tier": 2,
+        "diameterPx": 45
+      },
+      {
+        "name": "Vive Trackers",
+        "tier": 2,
+        "diameterPx": 45
+      },
+      {
+        "name": "Leap Motion",
+        "tier": 2,
+        "diameterPx": 45
+      },
+      {
+        "name": "Blender",
+        "tier": 3,
+        "diameterPx": 35
+      },
+      {
+        "name": "Vicon Nexus",
+        "tier": 3,
+        "diameterPx": 35
+      },
+      {
+        "name": "Autodesk MotionBuilder",
+        "tier": 3,
+        "diameterPx": 35
+      },
+      {
+        "name": "CATIA V5",
+        "tier": 3,
+        "diameterPx": 35
+      },
+      {
+        "name": "Meshy AI",
+        "tier": 3,
+        "diameterPx": 35
+      },
+      {
+        "name": "Mixamo",
+        "tier": 3,
+        "diameterPx": 35
+      },
+      {
+        "name": "Python",
+        "tier": 4,
+        "diameterPx": 35
+      },
+      {
+        "name": "MATLAB",
+        "tier": 4,
+        "diameterPx": 35
+      },
+      {
+        "name": "GitHub",
+        "tier": 4,
+        "diameterPx": 35
+      }
+    ],
+    "satelliteHoverScale": 1.2
+  },
+  "profile": {
+    "navigation": [
+      {
+        "id": "qui-je-suis",
+        "label": "Qui je suis"
+      },
+      {
+        "id": "developpement",
+        "label": "Ce que je développe"
+      },
+      {
+        "id": "approche",
+        "label": "Mon approche"
+      },
+      {
+        "id": "domaines",
+        "label": "Domaines d'application"
+      },
+      {
+        "id": "vision",
+        "label": "Ma vision"
+      },
+      {
+        "id": "perspectives",
+        "label": "Perspectives"
+      }
+    ],
+    "intro": "Ingénieur développeur spécialisé dans les technologies immersives, je combine programmation, simulation 3D et démarche d'ingénierie pour concevoir des environnements interactifs répondant à des besoins concrets. Mon parcours associe recherche appliquée, développement en réalité virtuelle, capture de mouvement et reconstitution numérique.",
+    "development": "Je conçois et développe des solutions immersives sous Unreal Engine et Unity, allant de la simulation d'environnements interactifs à l'intégration de dispositifs de réalité virtuelle et de capture de mouvement. Mes réalisations associent programmation C++ et C#, Blueprints, comportements autonomes, interactions physiques, optimisation 3D et acquisition de données, afin de créer des expériences fonctionnelles adaptées aux besoins de chaque projet.",
+    "approach": "J'aborde la conception de solutions immersives avec une démarche d'ingénierie associant créativité, rigueur scientifique et résolution de problèmes techniques. Du recueil des besoins à la validation, mon approche repose sur l'analyse des contraintes, la conception fonctionnelle, le prototypage, le développement itératif, l'optimisation des performances et l'évaluation objective des résultats. L'objectif est de concevoir des expériences immersives pertinentes, fonctionnelles et adaptées à leur contexte d'utilisation.",
+    "applications": "La réalité virtuelle et les technologies XR ouvrent de nouvelles possibilités pour simuler, expérimenter, apprendre, visualiser et interagir. Mon parcours en recherche appliquée, simulation immersive et reconstitution numérique nourrit une approche transversale de ces technologies, que je souhaite mettre au service de projets dans la santé, l'industrie, la formation, la sécurité, la culture et le divertissement.",
+    "vision": "Je considère les technologies immersives comme bien plus qu'un moyen de visualiser des environnements numériques : elles permettent de simuler, d'expérimenter, d'apprendre et d'interagir autrement. Ma vision est de rapprocher les mondes physique et virtuel en associant ingénierie, créativité et innovation technologique. Mon ambition est de contribuer au développement de solutions immersives utiles, performantes et centrées sur l'humain, tout en explorant de nouvelles formes d'interaction, de simulation et d'intelligence artificielle.",
+    "developmentBlocks": [
+      "Réalité virtuelle",
+      "Simulation temps réel",
+      "Interactions physiques",
+      "Motion Capture",
+      "Environnements 3D",
+      "Performance & données"
+    ],
+    "methodology": {
+      "center": "Amélioration continue",
+      "steps": [
+        "Analyse du besoin",
+        "Spécification",
+        "Conception",
+        "Prototypage",
+        "Développement",
+        "Optimisation",
+        "Tests et validation",
+        "Documentation"
+      ],
+      "principles": [
+        "Créativité",
+        "Rigueur scientifique",
+        "Résolution de problèmes",
+        "Performance",
+        "Approche utilisateur",
+        "Amélioration continue"
+      ]
+    },
+    "domains": [
+      "Santé & rééducation",
+      "Recherche & développement",
+      "Patrimoine & culture",
+      "Jeux vidéo & divertissement",
+      "Formation & pédagogie"
+    ],
+    "pillars": [
+      "Innovation technologique",
+      "Intelligence artificielle",
+      "Interaction naturelle",
+      "Convergence réel / virtuel",
+      "Immersion centrée sur l'humain",
+      "Utilité concrète",
+      "Immersion multisensorielle",
+      "Créativité sans frontières"
+    ],
+    "technologyFamilies": [
+      {
+        "name": "Intelligence artificielle et simulation",
+        "technologies": [
+          "Intelligence artificielle immersive",
+          "Machine Learning",
+          "Simulation comportementale",
+          "IA générative",
+          "Simulation multi-agents"
+        ]
+      },
+      {
+        "name": "Interaction entre réel et virtuel",
+        "technologies": [
+          "Réalité augmentée",
+          "Réalité mixte",
+          "Interactions tangibles",
+          "Jumeaux numériques"
+        ]
+      },
+      {
+        "name": "Immersion sensorielle",
+        "technologies": [
+          "Interfaces haptiques",
+          "Audio spatial",
+          "Immersion multisensorielle",
+          "Eye tracking",
+          "Full-body tracking",
+          "Interfaces cerveau-machine"
+        ]
+      },
+      {
+        "name": "Simulation et réalisme",
+        "technologies": [
+          "Simulation haute fidélité",
+          "Simulation physique avancée",
+          "Rendu temps réel avancé",
+          "Génération procédurale"
+        ]
+      },
+      {
+        "name": "Collaboration et accessibilité",
+        "technologies": [
+          "XR collaborative",
+          "Interactions réseau en temps réel",
+          "Accessibilité immersive"
+        ]
+      },
+      {
+        "name": "Applications et analyse de données",
+        "technologies": [
+          "Formation immersive",
+          "Analyse de données immersives",
+          "Analyse biomécanique immersive",
+          "Simulation adaptative"
+        ]
+      }
+    ],
+    "presentation": {
+      "portraitPosition": "left",
+      "portraitShape": "circle",
+      "navigation": "sidebar",
+      "detailPresentation": "modal"
+    },
+    "animation": {
+      "revealMs": 400,
+      "staggerMs": 80,
+      "hoverMs": 200,
+      "hoverScale": 1.05,
+      "modalMs": 300,
+      "portraitRingMs": 30000
+    }
+  }
+}
