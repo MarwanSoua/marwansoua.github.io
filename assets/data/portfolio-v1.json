@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "V1.1.5",
+  "release": "V1.1.6",
   "home": {
     "title": "Ingénieur développeur — VR, XR et solutions immersives",
     "intro": "De la conception à la validation technique, je développe des solutions immersives sous Unreal Engine et Unity, associant réalité virtuelle, simulation interactive en temps réel, programmation C++ et C#, optimisation des performances et intégration de systèmes de tracking.",
@@ -130,7 +130,7 @@
         "name": "Vive Trackers",
         "tier": 2,
         "diameterPx": 45,
-        "logo": "assets/icons/technologies/vive-tracker.svg",
+        "logo": "assets/icons/technologies/vive-tracker-transparent.svg",
         "short": "VT",
         "description": "Capteurs de suivi de position et d'orientation.",
         "projects": [
