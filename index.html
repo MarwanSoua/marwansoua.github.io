@@ -737,6 +737,7 @@
 <link rel="stylesheet" href="assets/css/home-v1.css?v=1.1.2">
 <link rel="stylesheet" href="assets/css/profile-v1.css?v=1.2">
 <link rel="stylesheet" href="assets/css/profile-v13.css?v=1.3.3">
+<link rel="stylesheet" href="assets/css/profile-v14.css?v=1.4">
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -853,39 +854,39 @@
         <h2>Ce que je maîtrise</h2>
         <div class="panel">
           <div class="skills-bento">
-            <div class="skill-card reveal area-gameplay">
+            <div class="skill-card reveal area-gameplay" id="competence-gameplay" tabindex="-1">
               <div class="label">Systèmes de gameplay</div>
               <div class="items">IA de navigation (NavMesh, NavMeshAgent), machines à états, détection de collision (box colliders), Input System, scripting de scénarios</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-moteurs" tabindex="-1">
               <div class="label">Moteurs &amp; langages</div>
               <div class="items">Unreal Engine, Unity, C++, C#, Blueprint, Python</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-optimisation" tabindex="-1">
               <div class="label">Optimisation VR</div>
               <div class="items">Nanite, HLOD, occlusion culling, réduction de polygones, cible 90 FPS</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-mocap" tabindex="-1">
               <div class="label">Motion capture &amp; matériel VR</div>
               <div class="items">Vicon Nexus, MotionBuilder, HTC Vive Pro 2 (4 stations), SteamVR, OpenXR</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-tracking" tabindex="-1">
               <div class="label">Interaction &amp; tracking physique</div>
               <div class="items">Leap Motion (suivi des mains), Vive Tracker, objets réels trackés, calibration de capteurs, mapping de marqueurs</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-modelisation" tabindex="-1">
               <div class="label">Modélisation &amp; création d'assets</div>
               <div class="items">Blender, reconstitution à partir d'archives photographiques, génération d'assets par IA (Meshy.AI), Mixamo</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-methodologie" tabindex="-1">
               <div class="label">Méthodologie de projet</div>
               <div class="items">Recueil de besoins, rédaction de cahier des charges (seul ou en équipe), relation client directe, autonomie de bout en bout</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-rigueur" tabindex="-1">
               <div class="label">Rigueur scientifique</div>
               <div class="items">Revue de littérature, analyse de paramètres spatio-temporels, calibration de vitesses et distances, rapport technique de passation</div>
             </div>
-            <div class="skill-card reveal">
+            <div class="skill-card reveal" id="competence-validation" tabindex="-1">
               <div class="label">Tests &amp; validation</div>
               <div class="items">Débogage itératif, tests utilisateurs, démarche proche du playtesting</div>
             </div>
@@ -1642,6 +1643,6 @@
 
 <script src="assets/js/home-v1.js?v=1.1.7" type="module"></script>
 <script src="assets/js/profile-v1.js?v=1.2" type="module"></script>
-<script src="assets/js/profile-v13.js?v=1.3.1" type="module"></script>
+<script src="assets/js/profile-v13.js?v=1.4" type="module"></script>
 </body>
 </html>

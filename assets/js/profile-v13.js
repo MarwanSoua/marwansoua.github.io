@@ -153,6 +153,10 @@ function interactiveProfile(){
   const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
   const projectNames={1:'Traversée de rue — Unreal Engine',2:'Scènes VR — Unity',3:'Pavillon des Indes',4:'Animation d’avatar — Motion Capture'};
   const projectView=document.getElementById('view-projets');
+  const skillView=document.getElementById('view-competences');
+  const skillNames={"methodologie":"Méthodologie de projet","rigueur":"Rigueur scientifique","moteurs":"Moteurs & langages","tracking":"Interaction & tracking physique","mocap":"Motion capture & matériel VR","modelisation":"Modélisation & création d'assets","gameplay":"Systèmes de gameplay","optimisation":"Optimisation VR","validation":"Tests & validation"};
+  const stepSkills=[['methodologie'],['methodologie'],['gameplay','moteurs'],['mocap'],['moteurs'],['optimisation'],['rigueur','validation'],['rigueur','methodologie']];
+  const domainSkills=[['mocap','tracking'],['rigueur','moteurs'],['modelisation'],['gameplay','moteurs'],[]];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const dialog=create('dialog','profile-dialog');dialog.id='profile-detail';dialog.setAttribute('aria-labelledby','profile-detail-title');dialog.setAttribute('aria-describedby','profile-detail-body');
   const panel=create('div','profile-dialog-panel'), close=create('button','profile-close','Fermer ×');close.type='button';close.setAttribute('aria-label','Fermer la fiche');
@@ -167,7 +171,7 @@ function interactiveProfile(){
   previous.addEventListener('click',()=>moveDetail(-1));
   next.addEventListener('click',()=>moveDetail(1));
   dialog.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveDetail(e.key==='ArrowLeft'?-1:1);}});
-  let trigger=null,oldOverflow='',returnState=null,pendingProject=null,restoreFrame=0,projectReturn=null;
+  let trigger=null,oldOverflow='',returnState=null,pendingProject=null,pendingSkill=null,restoreFrame=0,projectReturn=null,skillReturn=null;
   const isActive=()=>root.classList.contains('active');
   const section=(label,value)=>{if(!value)return;body.append(create('h4','',label),create('p','',value));};
   function closeDetail(){if(dialog.open)dialog.close();}
@@ -176,7 +180,7 @@ function interactiveProfile(){
   dialog.addEventListener('close',()=>{
     document.body.style.overflow=oldOverflow;
     if(current){current.btn.setAttribute('aria-expanded','false');current.btn.parentElement.classList.remove('profile-selected');}
-    if(trigger&&isActive()&&!pendingProject)trigger.focus({preventScroll:true});
+    if(trigger&&isActive()&&!pendingProject&&!pendingSkill)trigger.focus({preventScroll:true});
     current=null;trigger=null;
   });
   function goProject(id){
@@ -192,6 +196,20 @@ function interactiveProfile(){
     const list=create('div','profile-dialog-links');
     valid.forEach(id=>{const btn=create('button','profile-detail-link',projectNames[id]+' ↗');btn.type='button';btn.addEventListener('click',()=>goProject(id));list.append(btn);});body.append(list);
   }
+  function skillLinks(keys){
+    if(!skillView)return;
+    const valid=keys.filter(key=>skillNames[key]&&document.getElementById('competence-'+key));
+    if(!valid.length)return;
+    body.append(create('h4','','Rubriques de compétences associées'));
+    const list=create('div','profile-dialog-links');
+    valid.forEach(key=>{
+      const b=create('button','profile-skill-link',skillNames[key]+' ↗');b.type='button';
+      b.addEventListener('click',()=>{
+        returnState={hash:location.hash.startsWith('#profil')?location.hash:'#profil',y:window.scrollY,trigger};
+        pendingSkill=key;closeDetail();location.hash='competences';
+      });list.append(b);
+    });body.append(list);
+  }
   function renderDetail(entry){
     if(current){current.btn.setAttribute('aria-expanded','false');current.btn.parentElement.classList.remove('profile-selected');}
     current=entry;const {btn,name,group,data}=entry;
@@ -201,6 +219,8 @@ function interactiveProfile(){
     if(group==='Pilier de ma vision'){section('Conviction et ambition',data[0]);section('Positionnement','Il s’agit d’une orientation pour de futurs projets, non d’une déclaration de maîtrise.');}
     if(group==='Perspective technologique'){section('Description',data[0]);section('Exemple d’application possible',data[1]);section('Positionnement','Axe d’exploration ; cet exemple ne constitue pas une réalisation achevée ni une compétence acquise.');}
     const groupEntries=groups.get(group),index=groupEntries.indexOf(entry);
+    if(group==='Méthodologie')skillLinks(stepSkills[index]);
+    if(group==='Domaine d’application')skillLinks(domainSkills[index]);
     previous.disabled=index===0;next.disabled=index===groupEntries.length-1;
     counter.textContent=(index+1)+' / '+groupEntries.length;
     counter.setAttribute('aria-label','Fiche '+(index+1)+' sur '+groupEntries.length+' : '+name);
@@ -254,18 +274,29 @@ function interactiveProfile(){
       }
     }
     if(projectView&&!projectView.classList.contains('active')&&projectReturn){projectReturn.remove();projectReturn=null;}
+    if(skillView&&skillView.classList.contains('active')&&pendingSkill){
+      const key=pendingSkill;pendingSkill=null;
+      const target=document.getElementById('competence-'+key);
+      if(!skillReturn){
+        skillReturn=create('button','profile-return-link','← Revenir à ma lecture du Profil');skillReturn.type='button';
+        skillReturn.addEventListener('click',()=>{if(returnState)location.hash=returnState.hash;});
+        const grid=skillView.querySelector('.skills-bento');if(grid)grid.before(skillReturn);
+      }
+      requestAnimationFrame(()=>{if(target&&skillView.classList.contains('active')){target.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});target.focus({preventScroll:true});}});
+    }
+    if(skillView&&!skillView.classList.contains('active')&&skillReturn){skillReturn.remove();skillReturn=null;}
     if(isActive()&&returnState&&location.hash===returnState.hash){
       const saved=returnState;returnState=null;
       cancelAnimationFrame(restoreFrame);restoreFrame=requestAnimationFrame(()=>{restoreFrame=requestAnimationFrame(()=>{if(isActive()&&location.hash===saved.hash){window.scrollTo({top:saved.y,behavior:'instant'});if(saved.trigger&&saved.trigger.isConnected)saved.trigger.focus({preventScroll:true});}});});
     }
   }
-  const observer=new MutationObserver(syncRoute);observer.observe(root,{attributes:true,attributeFilter:['class']});if(projectView)observer.observe(projectView,{attributes:true,attributeFilter:['class']});
+  const observer=new MutationObserver(syncRoute);observer.observe(root,{attributes:true,attributeFilter:['class']});if(projectView)observer.observe(projectView,{attributes:true,attributeFilter:['class']});if(skillView)observer.observe(skillView,{attributes:true,attributeFilter:['class']});
   window.addEventListener('hashchange',syncRoute);window.addEventListener('popstate',syncRoute);
   if('IntersectionObserver' in window){
-    const observed=[...root.querySelectorAll('.profile-section,.profile-card,.profile-cycle,.profile-cycle-steps li,.profile-family')];
+    const observed=[...root.querySelectorAll('.profile-section,.profile-card,.profile-cycle,.profile-cycle-steps li,.profile-family,.profile-domains,.profile-pillars')];
     const intersection=new IntersectionObserver(entries=>{entries.forEach(({target,isIntersecting})=>{target.classList.toggle('profile-v13-visible',isIntersecting&&isActive());if(isIntersecting&&isActive()&&!reduced.matches)target.classList.add('profile-v13-appeared');});},{threshold:0.05});
     observed.forEach((el,i)=>{el.style.setProperty('--profile-delay',Math.min(i%4,3)*80+'ms');intersection.observe(el);});
   }
-  root.classList.add('profile-v13');
+  root.classList.add('profile-v13','profile-v14');
 }
 interactiveProfile();

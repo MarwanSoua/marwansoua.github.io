@@ -1,0 +1,25 @@
+/* V1.4 — additions scoped to the validated profile. */
+#view-profil .profile-domains,#view-profil .profile-pillars{position:relative;isolation:isolate}
+#view-profil .profile-domains::before,#view-profil .profile-pillars::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#f2a93b55 50%,transparent 100%) center/100% 1px no-repeat,linear-gradient(0deg,transparent 0%,#f2a93b55 50%,transparent 100%) center/1px 100% no-repeat;opacity:.4;animation:profile-v14-connect 6s ease-in-out infinite alternate;animation-play-state:paused}
+#view-profil.active.profile-v14 .profile-v13-visible.profile-domains::before,#view-profil.active.profile-v14 .profile-v13-visible.profile-pillars::before{animation-play-state:running}
+@keyframes profile-v14-connect{from{opacity:.3}to{opacity:1}}
+#view-profil:not(.active) .profile-cycle-ring circle,#view-profil:not(.active) .profile-family ul,#view-profil:not(.active) .profile-portrait-ring{animation-play-state:paused!important}
+#view-profil.profile-v14 .profile-tree-action,#view-profil.profile-v14 .profile-family-toggle,#view-profil.profile-v14 .profile-close,#view-profil.profile-v14 .profile-detail-link,#view-profil.profile-v14 .profile-skill-link{min-height:44px}
+#view-profil .profile-skill-link,#view-competences .profile-return-link{border:1px solid #aa8040;border-radius:8px;background:#172840;color:#ffe0ab;padding:9px 13px;cursor:pointer;font:inherit;line-height:1.4}
+#view-profil .profile-skill-link{min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#view-competences .profile-return-link{display:block;margin:0 0 16px}
+#view-competences .skill-card[id^="competence-"]{scroll-margin-top:110px}
+#view-competences .skill-card:focus,#view-competences .profile-return-link:focus-visible,#view-profil .profile-sidebar a:focus-visible,#view-profil .profile-menu-toggle:focus-visible,#view-profil .profile-end a:focus-visible{outline:2px solid #f2a93b;outline-offset:3px}
+#view-profil .profile-dialog{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+#view-profil .profile-dialog-links>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#view-profil .profile-family-toggle>span{min-width:0}
+@media(max-width:600px){
+  #view-profil .profile-family li.profile-interactive{min-height:44px}
+  #view-profil .profile-sidebar a[data-profile-anchor]{min-height:44px;align-items:center}
+  #view-profil .profile-dialog-panel{padding:18px}
+  #view-profil .profile-dialog-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  #view-profil .profile-dialog-nav button{white-space:normal;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){#view-profil .profile-domains::before,#view-profil .profile-pillars::before{animation:none!important}#view-profil .profile-family-arrow{transition:none!important}}
+@media(forced-colors:active){#view-profil .profile-detail-trigger:focus-visible,#view-profil .profile-dialog button:focus-visible,#view-competences .skill-card:focus{outline:2px solid Highlight!important}}
+@media print{#view-profil .profile-domains::before,#view-profil .profile-pillars::before,#view-competences .profile-return-link{display:none!important}}

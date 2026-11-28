@@ -20,16 +20,16 @@ function runChecks(source){
    showModal(){if(this.open)throw Error('double modal');this.open=true}
    close(){this.open=false;this.emit('close')}
  }
- const root=new E(),project=new E(),tree=new E(),tabs=new E(),body=new E('body');root.classList.add('active');root.append(tree);project.append(tabs);
+ const root=new E(),project=new E(),skills=new E(),skillGrid=new E(),tree=new E(),tabs=new E(),body=new E('body');skills.append(skillGrid);skillGrid.className='skills-bento';const skillCards=Object.fromEntries(["methodologie","rigueur","moteurs","tracking","mocap","modelisation","gameplay","optimisation","validation"].map(k=>{const card=new E();card.scrollIntoView=()=>{scroll=500};skillGrid.append(card);return ['competence-'+k,card]}));root.classList.add('active');root.append(tree);project.append(tabs);
  const step=Array.from({length:8},(_,i)=>{const el=new E('li');el.append(new E('strong','Step '+i));root.append(el);return el});
  const dom=Array.from({length:5},(_,i)=>{const el=new E('article');el.append(new E('h3','Domain '+i));root.append(el);return el});
  const pillar=Array.from({length:8},(_,i)=>{const el=new E('article');el.append(new E('h3','Pillar '+i));root.append(el);return el});
  const fam=[5,4,6,4,3,4].map((n,i)=>{const el=new E('article');const h=new E('h3');h.append(new E('svg'),new E('b','Family '+i));const ul=new E('ul');for(let k=0;k<n;k++){const li=new E('li');li.append(new E('strong','Tech '+i+'-'+k),new E('span','Description'));ul.append(li)}el.append(h,ul);tree.append(el);return el});
- root.matches['.profile-cycle-steps li']=step;root.matches['.profile-domains .profile-card']=dom;root.matches['.profile-pillars .profile-card']=pillar;root.matches['.profile-family']=fam;root.matches['.profile-tree']=[tree];root.matches['.profile-section,.profile-card,.profile-cycle,.profile-cycle-steps li,.profile-family']=[...step,...dom,...pillar,...fam];
+ root.matches['.profile-cycle-steps li']=step;root.matches['.profile-domains .profile-card']=dom;root.matches['.profile-pillars .profile-card']=pillar;root.matches['.profile-family']=fam;root.matches['.profile-tree']=[tree];root.matches['.profile-section,.profile-card,.profile-cycle,.profile-cycle-steps li,.profile-family,.profile-domains,.profile-pillars']=[...step,...dom,...pillar,...fam];
  const tech=fam.flatMap(f=>f.querySelectorAll('li'));
- const doc={body,createElement:t=>new E(t),getElementById:id=>id==='view-profil'?root:id==='view-projets'?project:null,querySelector:q=>{const m=q.match(/data-project="(\d)"/);return m?projectTabs[+m[1]-1]:null}};
+ const doc={body,createElement:t=>new E(t),getElementById:id=>id==='view-profil'?root:id==='view-projets'?project:id==='view-competences'?skills:skillCards[id]||null,querySelector:q=>{const m=q.match(/data-project="(\d)"/);return m?projectTabs[+m[1]-1]:null}};
  const projectTabs=Array.from({length:4},()=>new E('button'));project.matches['.project-tabs']=[tabs];let selected=0;projectTabs.forEach((t,i)=>t.addEventListener('click',()=>{selected=i+1}));
- let hash='#profil/approche';const handlers={};const location={get hash(){return hash},set hash(v){hash=v.startsWith('#')?v:'#'+v;root.classList.toggle('active',hash.startsWith('#profil'));project.classList.toggle('active',hash==='#projets');scroll=0;for(const o of observers)o();for(const f of handlers.hashchange||[])f();}};
+ let hash='#profil/approche';const handlers={};const location={get hash(){return hash},set hash(v){hash=v.startsWith('#')?v:'#'+v;root.classList.toggle('active',hash.startsWith('#profil'));project.classList.toggle('active',hash==='#projets');skills.classList.toggle('active',hash==='#competences');scroll=0;for(const o of observers)o();for(const f of handlers.hashchange||[])f();}};
  const win={get scrollY(){return scroll},scrollTo:o=>{scroll=o.top},addEventListener:(n,f)=>(handlers[n]??=[]).push(f),IntersectionObserver:true};
  const raf=f=>{frames.push(f);return frames.length};const flush=()=>{while(frames.length)frames.shift()()};
  class MO{constructor(f){this.f=f}observe(){if(!observers.includes(this.f))observers.push(this.f)}}
@@ -61,6 +61,9 @@ function runChecks(source){
  check('return control',!!project.querySelector('.profile-return-link'));
  project.querySelector('.profile-return-link').click();flush();check('restore reading',hash==='#profil/approche'&&scroll===420&&focus===btns[0]&&!project.querySelector('.profile-return-link'));
  io([{target:step[0],isIntersecting:true}]);check('visible animation',step[0].classList.contains('profile-v13-visible'));io([{target:step[0],isIntersecting:false}]);check('offscreen animation flag removed',!step[0].classList.contains('profile-v13-visible'));
+ btns[0].click();const skillLink=dialog.querySelector('.profile-skill-link');check('methodology skill link',skillLink.textContent.includes('Méthodologie de projet'));skillLink.click();flush();check('skill target navigation',hash==='#competences'&&focus===skillCards['competence-methodologie']&&scroll===500&&!dialog.open);check('skill return control',!!skills.querySelector('.profile-return-link'));skills.querySelector('.profile-return-link').click();flush();check('skill return reading',hash==='#profil/approche'&&scroll===420&&focus===btns[0]&&!skills.querySelector('.profile-return-link'));
+ btns[12].click();check('no invented training skill',!dialog.querySelector('.profile-skill-link'));dialog.querySelector('.profile-close').click();
+ check('V1.4 active class',root.classList.contains('profile-v14'));
  return results;
 }
 const results=runChecks(readFileSync(new URL('../assets/js/profile-v13.js',import.meta.url),'utf8')); console.log(results.length+'/'+results.length+' checks passed');
