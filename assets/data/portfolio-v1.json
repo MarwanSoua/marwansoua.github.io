@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "V1.1.6",
+  "release": "V1.1.7",
   "home": {
     "title": "Ingénieur développeur — VR, XR et solutions immersives",
     "intro": "De la conception à la validation technique, je développe des solutions immersives sous Unreal Engine et Unity, associant réalité virtuelle, simulation interactive en temps réel, programmation C++ et C#, optimisation des performances et intégration de systèmes de tracking.",
@@ -130,7 +130,7 @@
         "name": "Vive Trackers",
         "tier": 2,
         "diameterPx": 45,
-        "logo": "assets/icons/technologies/vive-tracker-transparent.svg",
+        "logo": "assets/icons/technologies/vive-tracker-transparent.png",
         "short": "VT",
         "description": "Capteurs de suivi de position et d'orientation.",
         "projects": [
@@ -186,7 +186,7 @@
         "name": "CATIA V5",
         "tier": 3,
         "diameterPx": 35,
-        "logo": "assets/icons/technologies/catia.png",
+        "logo": "assets/icons/technologies/catia-v5.png",
         "short": "V5",
         "description": "Logiciel de conception et de modélisation assistées par ordinateur.",
         "projects": [
@@ -206,7 +206,7 @@
         "name": "Mixamo",
         "tier": 3,
         "diameterPx": 35,
-        "logo": "assets/icons/technologies/mixamo.png",
+        "logo": "assets/icons/technologies/mixamo-transparent.png",
         "short": "MX",
         "description": "Service d'animation et de rigging de personnages.",
         "projects": []
