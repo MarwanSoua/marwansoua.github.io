@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "V1.1.4",
+  "release": "V1.1.5",
   "home": {
     "title": "Ingénieur développeur — VR, XR et solutions immersives",
     "intro": "De la conception à la validation technique, je développe des solutions immersives sous Unreal Engine et Unity, associant réalité virtuelle, simulation interactive en temps réel, programmation C++ et C#, optimisation des performances et intégration de systèmes de tracking.",
@@ -88,7 +88,7 @@
         "name": "Blueprints",
         "tier": 1,
         "diameterPx": 55,
-        "logo": null,
+        "logo": "assets/icons/technologies/blueprints.png",
         "short": "BP",
         "description": "Système de programmation visuelle d'Unreal Engine.",
         "projects": [
@@ -110,7 +110,7 @@
         "name": "SteamVR",
         "tier": 2,
         "diameterPx": 45,
-        "logo": null,
+        "logo": "assets/icons/technologies/steamvr.png",
         "short": "SVR",
         "description": "Environnement d'exécution et de gestion du matériel VR.",
         "projects": [
@@ -130,7 +130,7 @@
         "name": "Vive Trackers",
         "tier": 2,
         "diameterPx": 45,
-        "logo": null,
+        "logo": "assets/icons/technologies/vive-tracker.svg",
         "short": "VT",
         "description": "Capteurs de suivi de position et d'orientation.",
         "projects": [
@@ -164,7 +164,7 @@
         "name": "Vicon Nexus",
         "tier": 3,
         "diameterPx": 35,
-        "logo": null,
+        "logo": "assets/icons/technologies/vicon.jpg",
         "short": "VN",
         "description": "Logiciel d'acquisition et de traitement de données de capture du mouvement.",
         "projects": [
@@ -175,7 +175,7 @@
         "name": "Autodesk MotionBuilder",
         "tier": 3,
         "diameterPx": 35,
-        "logo": null,
+        "logo": "assets/icons/technologies/motionbuilder.png",
         "short": "MB",
         "description": "Logiciel d'animation et de traitement du mouvement.",
         "projects": [
@@ -186,7 +186,7 @@
         "name": "CATIA V5",
         "tier": 3,
         "diameterPx": 35,
-        "logo": null,
+        "logo": "assets/icons/technologies/catia.png",
         "short": "V5",
         "description": "Logiciel de conception et de modélisation assistées par ordinateur.",
         "projects": [
@@ -206,7 +206,7 @@
         "name": "Mixamo",
         "tier": 3,
         "diameterPx": 35,
-        "logo": null,
+        "logo": "assets/icons/technologies/mixamo.png",
         "short": "MX",
         "description": "Service d'animation et de rigging de personnages.",
         "projects": []
