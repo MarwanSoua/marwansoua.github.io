@@ -4,9 +4,10 @@ export function steerOrbit(b,pointer,dt){
  if(d>=330)return;
  const fallbackAngle=Math.atan2(b.vy,b.vx);
  const nx=d>.01?dx/d:Math.cos(fallbackAngle),ny=d>.01?dy/d:Math.sin(fallbackAngle);
- const radius=145+Math.max(0,Math.min(50,(b.r-21)*50/12));
+ const radius=72.5+Math.max(0,Math.min(25,(b.r-21)*25/12));
  const tangent=16+Math.max(0,Math.min(7,((b.speed||16)-11)*.48));
- const radial=Math.max(-15,Math.min(20,(radius-d)*.10));
+ // Feed-forward inward velocity compensates for steering lag on smaller curves.
+ const radial=Math.max(-15,Math.min(20,(radius-d)*.10-tangent*tangent/(1.35*radius)));
  const fade=Math.min(1,Math.max(0,(330-d)/85));
  const blend=1-Math.exp(-dt*1.35*fade);
  const vx=nx*radial-ny*tangent,vy=ny*radial+nx*tangent;

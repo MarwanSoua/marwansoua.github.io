@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "V1.1.2",
+  "release": "V1.1.3",
   "home": {
     "title": "Ingénieur développeur — VR, XR et solutions immersives",
     "intro": "De la conception à la validation technique, je développe des solutions immersives sous Unreal Engine et Unity, associant réalité virtuelle, simulation interactive en temps réel, programmation C++ et C#, optimisation des performances et intégration de systèmes de tracking.",
@@ -243,14 +243,14 @@
     "orbit": {
       "influenceRadiusPx": 330,
       "preferredRadiusPx": [
-        145,
-        195
+        72.5,
+        97.5
       ],
       "tangentialSpeedPxPerSecond": [
         16,
         23
       ],
-      "steering": "soft tangential steering + bounded radial correction; obstacles and hover take priority"
+      "steering": "soft tangential steering + bounded radial correction with curvature compensation; obstacles and hover take priority"
     }
   },
   "profile": {
