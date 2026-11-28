@@ -105,3 +105,12 @@ body.cursor-enabled #view-profil .profile-dialog button:disabled{cursor:default}
   }
   body.cursor-enabled:has(#view-profil .profile-dialog[open]) #custom-cursor{visibility:hidden}
 }
+
+/* V1.3.3 — keep a single pointer on clickable surfaces when the custom ring is active.
+   Native dialogs have their own cursor rules; do not override them. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body.cursor-enabled :is(a,button,[role="button"]):not(dialog *),
+  body.cursor-enabled :is(a,button,[role="button"]) *:not(dialog *){
+    cursor:none!important;
+  }
+}
