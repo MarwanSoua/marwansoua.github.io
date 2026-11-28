@@ -1172,7 +1172,9 @@
     var ctx = canvas.getContext('2d');
     var particles = [];
     var mouse = { x: -9999, y: -9999 };
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var reduceMotion = !!(motionQuery && motionQuery.matches);
+    var backgroundFrame = 0;
     var shootingStar = null;
     var nextShootingStarAt = performance.now() + (7000 + Math.random() * 8000);
 
@@ -1239,6 +1241,7 @@
     }
 
     function drawFrame(){
+      backgroundFrame = 0;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       var maxDist = 140;
       var i, j, p, q, dx, dy, dist;
@@ -1295,14 +1298,16 @@
       }
       ctx.shadowBlur = 0;
 
-      drawShootingStar(performance.now());
-
-      if (!reduceMotion) requestAnimationFrame(drawFrame);
+      if (!reduceMotion){
+        drawShootingStar(performance.now());
+        backgroundFrame = requestAnimationFrame(drawFrame);
+      }
     }
 
     window.addEventListener('resize', function(){
       resizeCanvas();
       initParticles();
+      if (reduceMotion) drawFrame();
     });
     window.addEventListener('mousemove', function(e){
       mouse.x = e.clientX;
@@ -1313,37 +1318,68 @@
       mouse.y = -9999;
     });
 
+    function updateBackgroundMotion(){
+      var next = !!(motionQuery && motionQuery.matches);
+      if (next === reduceMotion) return;
+      reduceMotion = next;
+      if (backgroundFrame) cancelAnimationFrame(backgroundFrame);
+      backgroundFrame = 0;
+      shootingStar = null;
+      nextShootingStarAt = performance.now() + 7000;
+      mouse.x = mouse.y = -9999;
+      drawFrame();
+    }
+    if (motionQuery){
+      if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateBackgroundMotion);
+      else if (motionQuery.addListener) motionQuery.addListener(updateBackgroundMotion);
+    }
     resizeCanvas();
     initParticles();
     drawFrame();
   })();
 
   (function(){
-    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!fine || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-
-    document.body.classList.add('cursor-enabled');
+    var fineQuery = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)');
+    var motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var cursorEnabled = false;
     var cursor = document.createElement('div');
     cursor.id = 'custom-cursor';
     cursor.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cursor);
+    var neuroNav = document.querySelector('.neuro-nav');
+    function syncCursorMotion(){
+      cursorEnabled = !!(fineQuery && fineQuery.matches && !(motionQuery && motionQuery.matches));
+      document.body.classList.toggle('cursor-enabled',cursorEnabled);
+      cursor.hidden = !cursorEnabled;
+      if (!cursorEnabled){
+        cursor.classList.remove('hovering');
+        if (neuroNav) neuroNav.style.transform = '';
+      }
+    }
+    [fineQuery,motionQuery].forEach(function(query){
+      if (!query) return;
+      if (query.addEventListener) query.addEventListener('change',syncCursorMotion);
+      else if (query.addListener) query.addListener(syncCursorMotion);
+    });
+    syncCursorMotion();
 
     window.addEventListener('mousemove', function(e){
+      if (!cursorEnabled) return;
       cursor.style.left = e.clientX + 'px';
       cursor.style.top = e.clientY + 'px';
     });
     document.addEventListener('mouseover', function(e){
       var t = e.target.closest ? e.target.closest('a, button') : null;
-      if (t) cursor.classList.add('hovering');
+      if (cursorEnabled && t) cursor.classList.add('hovering');
     });
     document.addEventListener('mouseout', function(e){
       var t = e.target.closest ? e.target.closest('a, button') : null;
       if (t) cursor.classList.remove('hovering');
     });
 
-    var neuroNav = document.querySelector('.neuro-nav');
     if (neuroNav){
       window.addEventListener('mousemove', function(e){
+        if (!cursorEnabled) return;
         var rect = neuroNav.getBoundingClientRect();
         var cx = rect.left + rect.width / 2;
         var cy = rect.top + rect.height / 2;
@@ -1354,7 +1390,7 @@
         neuroNav.style.transform = 'perspective(900px) rotateY(' + (dx * 4) + 'deg) rotateX(' + (dy * -4) + 'deg)';
       });
       document.addEventListener('mouseleave', function(){
-        neuroNav.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        if (cursorEnabled) neuroNav.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
       });
     }
   })();
@@ -1364,7 +1400,9 @@
   var overlay = document.getElementById('planet-transition');
   var topbar = document.getElementById('topbar');
   var menuToggle = document.getElementById('menu-toggle');
-  var reduceNavigationMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var navigationMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceNavigationMotion = !!(navigationMotionQuery && navigationMotionQuery.matches);
+  var pendingDestination = null;
   var transitionPending = false;
   var transitionTimers = [];
   var planetTextures = {
@@ -1382,16 +1420,32 @@
     overlay.removeAttribute('data-planet');
     document.body.classList.remove('section-arriving');
     transitionPending=false;
+    pendingDestination=null;
   }
-  function setActiveView(name){
+  function setActiveView(name,moveFocus){
+    var previous=document.querySelector('.view.active');
+    var destination=document.getElementById('view-'+name);
+    var changed=previous!==destination;
     var views=document.querySelectorAll('.view');
     for(var i=0;i<views.length;i++) views[i].classList.toggle('active',views[i].getAttribute('data-view')===name);
     var navBtns=document.querySelectorAll('.quicknav button');
-    for(var j=0;j<navBtns.length;j++) navBtns[j].classList.toggle('current',navBtns[j].getAttribute('data-view')===name);
+    for(var j=0;j<navBtns.length;j++){
+      var current=navBtns[j].getAttribute('data-view')===name;
+      navBtns[j].classList.toggle('current',current);
+      if(current) navBtns[j].setAttribute('aria-current','page');
+      else navBtns[j].removeAttribute('aria-current');
+    }
+    var brand=document.querySelector('header.topbar .brand');
+    if(brand){if(name==='home') brand.setAttribute('aria-current','page');else brand.removeAttribute('aria-current');}
     topbar.classList.remove('open');
     menuToggle.setAttribute('aria-expanded','false');
     menuToggle.setAttribute('aria-label','Ouvrir le menu');
     window.scrollTo(0,0);
+    if(changed && moveFocus!==false && destination){
+      var heading=destination.querySelector('h1,h2')||destination;
+      heading.setAttribute('tabindex','-1');
+      heading.focus({preventScroll:true});
+    }
   }
   function goToView(name,updateHistory,sourceNode){
     if(!document.getElementById('view-'+name)||transitionPending) return;
@@ -1402,9 +1456,10 @@
     if(updateHistory!==false && location.hash!=='#'+name) history.pushState({view:name},'','#'+name);
     if(reduceNavigationMotion){setActiveView(name);return;}
     transitionPending=true;
+    pendingDestination=name;
     if(name==='home'){
       setActiveView(name);
-      transitionPending=false;
+      clearPlanetTransition();
       return;
     }
     var node=sourceNode||document.querySelector('.neuro-node[data-view="'+name+'"]');
@@ -1443,12 +1498,24 @@
     menuToggle.setAttribute('aria-expanded',String(isOpen));
     menuToggle.setAttribute('aria-label',isOpen?'Fermer le menu':'Ouvrir le menu');
   });
-  function restoreViewFromUrl(){
+  function restoreViewFromUrl(event){
     var name;
     try{name=decodeURIComponent(location.hash.slice(1))||'home';}catch(e){name='home';}
     if(!document.getElementById('view-'+name))name='home';
     clearPlanetTransition();
-    setActiveView(name);
+    setActiveView(name,!!event);
+  }
+  function syncNavigationMotion(){
+    reduceNavigationMotion=!!(navigationMotionQuery && navigationMotionQuery.matches);
+    if(reduceNavigationMotion && transitionPending){
+      var destination=pendingDestination;
+      clearPlanetTransition();
+      if(destination) setActiveView(destination);
+    }
+  }
+  if(navigationMotionQuery){
+    if(navigationMotionQuery.addEventListener) navigationMotionQuery.addEventListener('change',syncNavigationMotion);
+    else if(navigationMotionQuery.addListener) navigationMotionQuery.addListener(syncNavigationMotion);
   }
   window.addEventListener('popstate',restoreViewFromUrl);
   window.addEventListener('hashchange',restoreViewFromUrl);
