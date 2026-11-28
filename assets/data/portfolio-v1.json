@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "V1.1.3",
+  "release": "V1.1.4",
   "home": {
     "title": "Ingénieur développeur — VR, XR et solutions immersives",
     "intro": "De la conception à la validation technique, je développe des solutions immersives sous Unreal Engine et Unity, associant réalité virtuelle, simulation interactive en temps réel, programmation C++ et C#, optimisation des performances et intégration de systèmes de tracking.",
@@ -121,7 +121,7 @@
         "name": "OpenXR",
         "tier": 2,
         "diameterPx": 45,
-        "logo": null,
+        "logo": "assets/icons/technologies/openxr.svg",
         "short": "XR",
         "description": "Standard d'interopérabilité pour les applications XR.",
         "projects": []
@@ -142,7 +142,7 @@
         "name": "Leap Motion",
         "tier": 2,
         "diameterPx": 45,
-        "logo": null,
+        "logo": "assets/icons/technologies/leapmotion.svg",
         "short": "LM",
         "description": "Dispositif de suivi optique des mains.",
         "projects": [
@@ -197,7 +197,7 @@
         "name": "Meshy AI",
         "tier": 3,
         "diameterPx": 35,
-        "logo": null,
+        "logo": "assets/icons/technologies/meshy.svg",
         "short": "AI",
         "description": "Outil de génération de contenus 3D assistée par IA.",
         "projects": []
