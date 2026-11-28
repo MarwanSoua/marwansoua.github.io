@@ -40,3 +40,52 @@
 @keyframes profile-branch-glow{to{border-left-color:#f2a93b;box-shadow:-2px 0 8px #f2a93b20}}
 @media(prefers-reduced-motion:reduce){#view-profil .profile-dialog,#view-profil .profile-v13-appeared,#view-profil .profile-cycle-ring circle,#view-profil .profile-family ul{animation:none!important}#view-profil .profile-interactive,#view-profil .profile-family-arrow{transition:none!important;transform:none!important}}
 @media print{#view-profil .profile-detail-trigger,#view-profil .profile-tree-controls,#view-profil .profile-dialog,#view-projets .profile-return-link{display:none!important}#view-profil .profile-family ul[hidden]{display:grid!important}}
+
+/* V1.3.1 — targeted recipe fixes. Native pointer within top-layer modal. */
+body.cursor-enabled #view-profil .profile-dialog,body.cursor-enabled #view-profil .profile-dialog *{cursor:auto}
+body.cursor-enabled #view-profil .profile-dialog button:not(:disabled),body.cursor-enabled #view-profil .profile-dialog button:not(:disabled) *{cursor:pointer}
+body.cursor-enabled #view-profil .profile-dialog button:disabled{cursor:default}
+#view-profil .profile-dialog::backdrop{cursor:auto}
+#view-profil .profile-dialog-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid #445774;margin-top:24px;padding-top:16px}
+#view-profil .profile-dialog-nav button{min-width:0;min-height:44px;padding:8px 10px;border:1px solid #aa8040;border-radius:8px;background:#172840;color:#ffe0ab;font:inherit;font-size:13px;overflow-wrap:anywhere;cursor:pointer}
+#view-profil .profile-dialog-nav button:disabled{opacity:.45;cursor:default}
+#view-profil .profile-dialog-count{font:12px/1.5 'IBM Plex Mono',monospace;color:#f2a93b;white-space:nowrap}
+#view-profil .profile-dialog-next{text-align:right}
+#view-profil .profile-cycle-explanation{font-size:13px;color:var(--profile-muted);text-align:center;line-height:1.6;margin:0 auto 24px;max-width:65ch}
+/* Reserve a genuine arrow gutter; never overlay long headings or descriptions. */
+#view-profil.profile-v13 .profile-interactive.profile-card{padding-right:36px}
+#view-profil.profile-v13 .profile-family li.profile-interactive{padding-right:32px}
+#view-profil .profile-detail-cue{width:18px;text-align:center;right:8px;pointer-events:none;line-height:1.1}
+#view-profil .profile-family li .profile-detail-cue{right:6px;width:18px}
+#view-profil.profile-v13 .profile-cycle-steps li.profile-interactive{padding-right:36px}
+#view-profil .profile-cycle-steps .profile-detail-cue{top:50%;bottom:auto;right:8px;transform:translateY(-50%)}
+@media(min-width:601px){
+  #view-profil .profile-cycle{display:block;width:min(100%,720px);aspect-ratio:1;margin:22px auto;position:relative}
+  #view-profil .profile-cycle-ring{width:90.52%;height:90.52%;inset:4.74%;display:block;opacity:.92;z-index:-1}
+  #view-profil .profile-cycle-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22%;max-width:none;aspect-ratio:1;min-width:0;font-size:clamp(10px,1.4vw,14px);padding:6px}
+  #view-profil .profile-cycle-center .profile-icon{width:22px;height:22px}
+  #view-profil .profile-cycle-steps{display:contents}
+  #view-profil.profile-v13 .profile-cycle-steps li.profile-interactive{position:absolute;left:var(--orbit-x);top:var(--orbit-y);transform:translate(-50%,-50%);width:23%;aspect-ratio:1;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;border-radius:50%;padding:10px 8px 15px;background:#14233c}
+  #view-profil .profile-cycle-steps li strong{font-size:clamp(11px,1.25vw,15px);line-height:1.2;overflow-wrap:normal;hyphens:auto}
+  #view-profil .profile-cycle-steps .profile-icon{width:clamp(16px,2vw,24px);height:clamp(16px,2vw,24px);flex:none}
+  #view-profil .profile-cycle-steps .profile-step-no{font-size:10px}
+  #view-profil .profile-cycle-steps small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #view-profil .profile-cycle-steps .profile-detail-cue{top:auto;bottom:8%;right:50%;transform:translateX(50%);font-size:11px}
+  #view-profil .profile-cycle-steps li:nth-child(1){--orbit-x:50%;--orbit-y:15%}
+  #view-profil .profile-cycle-steps li:nth-child(2){--orbit-x:74.75%;--orbit-y:25.25%}
+  #view-profil .profile-cycle-steps li:nth-child(3){--orbit-x:85%;--orbit-y:50%}
+  #view-profil .profile-cycle-steps li:nth-child(4){--orbit-x:74.75%;--orbit-y:74.75%}
+  #view-profil .profile-cycle-steps li:nth-child(5){--orbit-x:50%;--orbit-y:85%}
+  #view-profil .profile-cycle-steps li:nth-child(6){--orbit-x:25.25%;--orbit-y:74.75%}
+  #view-profil .profile-cycle-steps li:nth-child(7){--orbit-x:15%;--orbit-y:50%}
+  #view-profil .profile-cycle-steps li:nth-child(8){--orbit-x:25.25%;--orbit-y:25.25%}
+}
+@media(min-width:601px) and (hover:hover) and (pointer:fine){#view-profil.profile-v13 .profile-cycle-steps li.profile-interactive:hover{transform:translate(-50%,-50%) scale(1.05)}}
+@media(min-width:601px) and (prefers-reduced-motion:reduce){#view-profil.profile-v13 .profile-cycle-steps li.profile-interactive{transform:translate(-50%,-50%)!important}}
+@media(max-width:600px){
+  #view-profil.profile-v13 .profile-cycle-steps li.profile-interactive{padding-right:36px}
+  #view-profil .profile-cycle-explanation{font-size:12px;text-align:left}
+  #view-profil .profile-dialog-nav button{font-size:12px;padding:8px 5px}
+  #view-profil .profile-dialog-nav{gap:5px}
+}
+@media print{#view-profil .profile-dialog-nav{display:none!important}}

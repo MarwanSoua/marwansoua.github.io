@@ -158,7 +158,15 @@ function interactiveProfile(){
   const panel=create('div','profile-dialog-panel'), close=create('button','profile-close','Fermer ×');close.type='button';close.setAttribute('aria-label','Fermer la fiche');
   const category=create('p','profile-dialog-category'), title=create('h3','profile-dialog-title');title.id='profile-detail-title';
   const body=create('div','profile-dialog-body');body.id='profile-detail-body';
-  panel.append(close,category,title,body);dialog.append(panel);root.append(dialog);
+  const nav=create('nav','profile-dialog-nav');nav.setAttribute('aria-label','Navigation entre les fiches');
+  const previous=create('button','profile-dialog-prev','← Précédente'), next=create('button','profile-dialog-next','Suivante →'), counter=create('span','profile-dialog-count');
+  previous.type=next.type='button';counter.setAttribute('aria-live','polite');counter.setAttribute('aria-atomic','true');
+  nav.append(previous,counter,next);
+  panel.append(close,category,title,body,nav);dialog.append(panel);root.append(dialog);
+  const groups=new Map();let current=null;
+  previous.addEventListener('click',()=>moveDetail(-1));
+  next.addEventListener('click',()=>moveDetail(1));
+  dialog.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveDetail(e.key==='ArrowLeft'?-1:1);}});
   let trigger=null,oldOverflow='',returnState=null,pendingProject=null,restoreFrame=0,projectReturn=null;
   const isActive=()=>root.classList.contains('active');
   const section=(label,value)=>{if(!value)return;body.append(create('h4','',label),create('p','',value));};
@@ -167,8 +175,9 @@ function interactiveProfile(){
   dialog.addEventListener('click',e=>{if(e.target===dialog)closeDetail();});
   dialog.addEventListener('close',()=>{
     document.body.style.overflow=oldOverflow;
-    if(trigger){trigger.setAttribute('aria-expanded','false');trigger.parentElement.classList.remove('profile-selected');if(isActive()&&!pendingProject)trigger.focus({preventScroll:true});}
-    trigger=null;
+    if(current){current.btn.setAttribute('aria-expanded','false');current.btn.parentElement.classList.remove('profile-selected');}
+    if(trigger&&isActive()&&!pendingProject)trigger.focus({preventScroll:true});
+    current=null;trigger=null;
   });
   function goProject(id){
     const tab=document.querySelector('.project-tabs .tab[data-project="'+id+'"]');
@@ -183,20 +192,40 @@ function interactiveProfile(){
     const list=create('div','profile-dialog-links');
     valid.forEach(id=>{const btn=create('button','profile-detail-link',projectNames[id]+' ↗');btn.type='button';btn.addEventListener('click',()=>goProject(id));list.append(btn);});body.append(list);
   }
-  function openDetail(btn,name,group,data){
-    if(dialog.open){if(trigger===btn)closeDetail();return;}
-    trigger=btn;category.textContent=group;title.textContent=name;body.replaceChildren();
+  function renderDetail(entry){
+    if(current){current.btn.setAttribute('aria-expanded','false');current.btn.parentElement.classList.remove('profile-selected');}
+    current=entry;const {btn,name,group,data}=entry;
+    category.textContent=group;title.textContent=name;body.replaceChildren();
     if(group==='Méthodologie'){section('Démarche',data[0]);section('Exemple concret',data[1]);projectLinks([data[2]]);}
     if(group==='Domaine d’application'){section('Description',data[0]);section('Applications possibles',data[1]);section('Technologies associées',data[2]);section('Réalisations et limites',data[3]);section('Perspectives',data[4]);projectLinks(data[5]);}
     if(group==='Pilier de ma vision'){section('Conviction et ambition',data[0]);section('Positionnement','Il s’agit d’une orientation pour de futurs projets, non d’une déclaration de maîtrise.');}
     if(group==='Perspective technologique'){section('Description',data[0]);section('Exemple d’application possible',data[1]);section('Positionnement','Axe d’exploration ; cet exemple ne constitue pas une réalisation achevée ni une compétence acquise.');}
-    oldOverflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';
-    btn.setAttribute('aria-expanded','true');btn.parentElement.classList.add('profile-selected');close.focus({preventScroll:true});
+    const groupEntries=groups.get(group),index=groupEntries.indexOf(entry);
+    previous.disabled=index===0;next.disabled=index===groupEntries.length-1;
+    counter.textContent=(index+1)+' / '+groupEntries.length;
+    counter.setAttribute('aria-label','Fiche '+(index+1)+' sur '+groupEntries.length+' : '+name);
+    btn.setAttribute('aria-expanded','true');btn.parentElement.classList.add('profile-selected');
+    dialog.scrollTop=0;
+  }
+  function openDetail(entry){
+    if(dialog.open){if(current===entry)closeDetail();return;}
+    trigger=entry.btn;renderDetail(entry);
+    oldOverflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';close.focus({preventScroll:true});
+  }
+  function moveDetail(delta){
+    if(!dialog.open||!current)return;
+    const entries=groups.get(current.group),index=entries.indexOf(current)+delta;
+    if(index<0||index>=entries.length)return;
+    renderDetail(entries[index]);
+    // When the active navigation button becomes disabled, leave focus on the opposite one.
+    if(delta>0&&next.disabled)previous.focus({preventScroll:true});
+    else if(delta<0&&previous.disabled)next.focus({preventScroll:true});
   }
   function wire(node,name,group,data){
     const btn=create('button','profile-detail-trigger');btn.type='button';btn.setAttribute('aria-label','Explorer : '+name);btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls',dialog.id);btn.setAttribute('aria-expanded','false');
     btn.append(create('span','profile-detail-cue','↗'));btn.firstChild.setAttribute('aria-hidden','true');
-    node.classList.add('profile-interactive');node.append(btn);btn.addEventListener('click',()=>openDetail(btn,name,group,data));
+    const entry={btn,name,group,data};if(!groups.has(group))groups.set(group,[]);groups.get(group).push(entry);
+    node.classList.add('profile-interactive');node.append(btn);btn.addEventListener('click',()=>openDetail(entry));
   }
   stepNodes.forEach((n,i)=>wire(n,n.querySelector('strong').textContent,'Méthodologie',steps[i]));
   domainNodes.forEach((n,i)=>wire(n,n.querySelector('h3').textContent,'Domaine d’application',domains[i]));

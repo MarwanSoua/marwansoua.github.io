@@ -41,6 +41,18 @@ function runChecks(source){
  check('all buttons have labels',btns.every(b=>b.getAttribute('aria-label').startsWith('Explorer : ')));
  for(let i=0;i<btns.length;i++){btns[i].click();check('open/close fiche '+(i+1),dialog.open&&btns[i].getAttribute('aria-expanded')==='true'&&body.style.overflow==='hidden');dialog.querySelector('.profile-close').click();check('restore focus fiche '+(i+1),!dialog.open&&focus===btns[i]&&btns[i].getAttribute('aria-expanded')==='false'&&body.style.overflow==='');}
  btns[0].click();dialog.click();check('backdrop closes',!dialog.open);
+ const groupsToTest=[[0,8],[8,5],[13,8],[21,26]];
+ const prev=dialog.querySelector('.profile-dialog-prev'),next=dialog.querySelector('.profile-dialog-next'),count=dialog.querySelector('.profile-dialog-count');
+ for(const [start,n] of groupsToTest){
+   btns[start].click();check('group start '+start,prev.disabled&&count.textContent==='1 / '+n&&!next.disabled);
+   for(let i=1;i<n;i++){next.click();check('next '+start+' '+i,dialog.open&&count.textContent===(i+1)+' / '+n&&btns[start+i].getAttribute('aria-expanded')==='true'&&btns[start+i-1].getAttribute('aria-expanded')==='false');}
+   check('last boundary '+start,next.disabled&&!prev.disabled);next.click();check('no overflow '+start,count.textContent===n+' / '+n);
+   for(let i=n-2;i>=0;i--){prev.click();check('previous '+start+' '+i,count.textContent===(i+1)+' / '+n&&btns[start+i].getAttribute('aria-expanded')==='true');}
+   check('first boundary '+start,prev.disabled&&!next.disabled);prev.click();check('no underflow '+start,count.textContent==='1 / '+n);
+   dialog.querySelector('.profile-close').click();check('return original focus '+start,focus===btns[start]&&!dialog.open);
+   btns[start].click();next.click();dialog.querySelector('.profile-close').click();check('return origin after navigating '+start,focus===btns[start]&&!dialog.open&&btns[start+1].getAttribute('aria-expanded')==='false');
+ }
+
  const actions=root.querySelectorAll('.profile-tree-action');check('six branches initially expanded',fam.every(f=>!f.querySelector('ul').hidden));
  actions[1].click();check('collapse all',fam.every(f=>f.querySelector('ul').hidden&&f.querySelector('.profile-family-toggle').getAttribute('aria-expanded')==='false'));
  fam[0].querySelector('.profile-family-toggle').click();check('single branch',!fam[0].querySelector('ul').hidden&&fam.slice(1).every(f=>f.querySelector('ul').hidden));
