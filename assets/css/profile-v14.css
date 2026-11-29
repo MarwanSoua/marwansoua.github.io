@@ -23,3 +23,6 @@
 @media(prefers-reduced-motion:reduce){#view-profil .profile-domains::before,#view-profil .profile-pillars::before{animation:none!important}#view-profil .profile-family-arrow{transition:none!important}}
 @media(forced-colors:active){#view-profil .profile-detail-trigger:focus-visible,#view-profil .profile-dialog button:focus-visible,#view-competences .skill-card:focus{outline:2px solid Highlight!important}}
 @media print{#view-profil .profile-domains::before,#view-profil .profile-pillars::before,#view-competences .profile-return-link{display:none!important}}
+
+/* V1.4.1 — pause decorative animation in background tabs. */
+#view-profil.profile-document-hidden .profile-cycle-ring circle,#view-profil.profile-document-hidden .profile-family ul,#view-profil.profile-document-hidden .profile-portrait-ring,#view-profil.profile-document-hidden .profile-domains::before,#view-profil.profile-document-hidden .profile-pillars::before{animation-play-state:paused!important}

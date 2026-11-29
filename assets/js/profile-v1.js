@@ -39,7 +39,7 @@ function jump(section,{smooth=false,focus=false,top=false}={}){
 }
 function handleRoute(){
   if(routeFrame)cancelAnimationFrame(routeFrame);
-  routeFrame=requestAnimationFrame(()=>{routeFrame=0;if(!active())return;const section=targetFromHash();if(section)jump(section,{focus:location.hash!=='#profil'});else schedule();});
+  routeFrame=requestAnimationFrame(()=>{routeFrame=0;if(!active())return;if(root.getAttribute('data-profile-return-hash')===location.hash){schedule();return;}const section=targetFromHash();if(section)jump(section,{focus:location.hash!=='#profil'});else schedule();});
 }
 root.classList.add('profile-enhanced');
 menu.addEventListener('click',()=>{const open=root.classList.toggle('profile-menu-open');menu.setAttribute('aria-expanded',String(open));schedule();});
