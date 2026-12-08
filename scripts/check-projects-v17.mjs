@@ -1,0 +1,17 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+const js=await readFile(new URL('../assets/js/projects-v17.js',import.meta.url),'utf8');
+const data=JSON.parse(html.match(/<script id="p17-fiches-data" type="application\/json">(.*?)<\/script>/s)[1]);
+const cards=[...html.matchAll(/data-p17-card="(\d)"/g)].map(m=>Number(m[1]));
+assert.deepEqual(cards,[1,3,2,4,5,6]);assert.equal(data.length,29);assert.equal(new Set(data.map(f=>f.code)).size,29);
+assert.deepEqual(['A','B','C'].map(k=>data.filter(f=>f.code.startsWith(k+'.')).length),[10,9,10]);
+assert.equal([...html.matchAll(/data-section="[a-z-]+"/g)].length,10);
+assert.equal([...html.matchAll(/data-page="[1-5]"/g)].length,5);
+assert.equal([...html.matchAll(/data-fiche="[ABC]\.\d+"/g)].length,29);
+assert.equal([...html.matchAll(/data-arch="[a-z]+"/g)].length,4);
+assert.equal([...html.matchAll(/data-mode="[ABC]"/g)].length,3);
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+assert.ok(!html.includes('Survivors: The Silent Dawn'));assert.ok(!html.includes('180 Hz'));
+assert.ok(js.includes('Spawn_Car')&&js.includes('Destroy_Car')&&js.includes('KillZone'));
+console.log('V1.7 : 12 contrôles structurels réussis (catalogue, 29 fiches, 10 sections, 5 pages, 4 architectures, 3 modes, IDs, termes).');

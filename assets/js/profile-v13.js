@@ -295,7 +295,7 @@ function interactiveProfile(){
       requestAnimationFrame(()=>{if(target&&skillView.classList.contains('active')){target.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});target.focus({preventScroll:true});}});
     }
     if(skillView&&!skillView.classList.contains('active')&&skillReturn){skillReturn.remove();skillReturn=null;}
-    if(returnState&&!pendingProject&&!pendingSkill&&!isActive()&&location.hash!=='#projets'&&location.hash!=='#competences'&&location.hash!==returnState.hash){returnState=null;root.removeAttribute('data-profile-return-hash');}
+    if(returnState&&!pendingProject&&!pendingSkill&&!isActive()&&!/^#projets(?:\/|$)/.test(location.hash)&&location.hash!=='#competences'&&location.hash!==returnState.hash){returnState=null;root.removeAttribute('data-profile-return-hash');}
     if(isActive()&&returnState&&location.hash===returnState.hash){
       const saved=returnState;
       cancelAnimationFrame(restoreFrame);restoreFrame=requestAnimationFrame(()=>{restoreFrame=requestAnimationFrame(()=>{
