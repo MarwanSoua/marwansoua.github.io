@@ -12,3 +12,114 @@ if (tour) {
     });
   });
 }
+
+// Projection orthographique et tampon de profondeur, sans dépendance WebGL.
+function makeRenderer(canvas, buffer) {
+  const size = new DataView(buffer).getUint32(12,true);
+  const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,size)));
+  const positions = new Float32Array(buffer,28+size,meta.accessors[0].count*3);
+  const indices = new Uint16Array(buffer,28+size+meta.bufferViews[1].byteOffset,meta.accessors[1].count);
+  const points = new Float32Array(positions.length);
+  const ctx = canvas.getContext('2d');
+  const w=canvas.width, h=canvas.height;
+  const depth=new Float32Array(w*h), frame=ctx.createImageData(w,h);
+  const pixels=new Uint32Array(frame.data.buffer);
+  const shades=Array.from({length:256},(_,i)=>0xff000000|((40+i*.54)<<16)|((37+i*.72)<<8)|(32+i*.87));
+  return (yaw,pitch,zoom)=>{
+    const a=Math.cos(yaw), b=Math.sin(yaw), c=Math.cos(pitch), d=Math.sin(pitch);
+    const scale=Math.min(w*.415,h*.51)*zoom;
+    for(let i=0;i<points.length;i+=3){
+      const x=positions[i],y=positions[i+1],z=positions[i+2],rz=a*z-b*x;
+      points[i]=w/2+scale*(a*x+b*z);
+      points[i+1]=h*.455-scale*(c*y-d*rz);
+      points[i+2]=scale*(d*y+c*rz);
+    }
+    depth.fill(-Infinity);pixels.fill(0);
+    for(let i=0;i<indices.length;i+=3){
+      const u=3*indices[i],v=3*indices[i+1],t=3*indices[i+2];
+      const x=points[u],y=points[u+1],z=points[u+2];
+      const X=points[v],Y=points[v+1],U=points[t],V=points[t+1];
+      const ax=X-x,ay=Y-y,az=points[v+2]-z,bx=U-x,by=V-y,bz=points[t+2]-z;
+      const nz=ax*by-ay*bx;
+      if(Math.abs(nz)<.001)continue;
+      const nx=ay*bz-az*by,ny=az*bx-ax*bz;
+      const light=(-.52*nx-.76*ny+.38*nz)*Math.sign(nz)/Math.sqrt(nx*nx+ny*ny+nz*nz);
+      const color=shades[Math.min(255,Math.max(0,Math.round(68+174*light+12*y/h)))];
+      const left=Math.max(0,Math.ceil(Math.min(x,X,U))), right=Math.min(w-1,Math.floor(Math.max(x,X,U)));
+      const top=Math.max(0,Math.ceil(Math.min(y,Y,V))),bottom=Math.min(h-1,Math.floor(Math.max(y,Y,V)));
+      for(let py=top;py<=bottom;py++){
+        for(let px=left;px<=right;px++){
+          const r=((px-x)*by-(py-y)*bx)/nz,s=((py-y)*ax-(px-x)*ay)/nz;
+          if(r<0||s<0||r+s>1)continue;
+          const slot=py*w+px, distance=z+r*az+s*bz;
+          if(distance>depth[slot]){depth[slot]=distance;pixels[slot]=color;}
+        }
+      }
+    }
+    ctx.putImageData(frame,0,0);
+  };
+}
+const pavilion = document.querySelector('#view-projets .pdi');
+if(pavilion){
+  const view=pavilion.querySelector('canvas'), msg=pavilion.querySelector('.pv-msg');
+  const controls=pavilion.querySelectorAll('[data-pv]');
+  let yaw=-.43,pitch=.29,zoom=1,drag=null,render,pending=false;
+  function refresh(){
+    if(!render||pending)return;
+    pending=true;
+    requestAnimationFrame(()=>{pending=false;render(yaw,pitch,zoom);});
+  }
+  function change(action){
+    if(action==='home'){yaw=-.43;pitch=.29;zoom=1;}
+    if(action==='top'){yaw=0;pitch=Math.PI/2;zoom=1;}
+    if(action==='left')yaw-=.26;
+    if(action==='right')yaw+=.26;
+    if(action==='up')pitch+=.15;
+    if(action==='down')pitch-=.15;
+    if(action==='minus'||action==='plus')zoom=Math.max(.6,Math.min(3,zoom*(action==='plus'?1.2:1/1.2)));
+    pitch=Math.max(-1.57,Math.min(Math.PI/2,pitch));
+    refresh();
+  }
+  controls.forEach(btn=>{btn.disabled=true;btn.onclick=()=>change(btn.dataset.pv);});
+  view.onkeydown=e=>{
+    const action={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','+':'plus','=':'plus','-':'minus',Home:'home'}[e.key];
+    if(action){e.preventDefault();change(action);}
+  };
+  view.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch,e.pointerId];
+  };
+  view.onpointermove=e=>{
+    if(!drag||drag[4]!==e.pointerId)return;
+    yaw=drag[2]+(e.clientX-drag[0])*5/view.clientWidth;
+    pitch=Math.max(-1.57,Math.min(1.57,drag[3]+(e.clientY-drag[1])*3/view.clientHeight));refresh();
+  };
+  view.onlostpointercapture=()=>{drag=null;};
+  async function loadModel(){
+    try{
+      const response=await fetch('assets/pavillon/pavillon.glb');
+      if(!response.ok)throw Error('GLB');
+      render=makeRenderer(view,await response.arrayBuffer());
+      render(yaw,pitch,zoom);msg.hidden=true;view.parentElement.classList.add('loaded');
+      controls.forEach(btn=>btn.disabled=false);
+    }catch{msg.textContent='Maquette indisponible. La capture Unreal est visible ci-dessous.';}
+  }
+  const article=pavilion.closest('[data-page]');
+  const lazy=new MutationObserver(startWhenOpen);
+  function startWhenOpen(){
+    if(!article.hidden){
+      lazy.disconnect();
+      loadModel();
+    }
+  }
+  lazy.observe(article,{attributes:true,attributeFilter:['hidden']});
+  startWhenOpen();
+  const slider=pavilion.querySelector('#pv-split');
+  slider.oninput=()=>pavilion.querySelector('.pv-frame').style.setProperty('--split',slider.value+'%');
+  pavilion.querySelectorAll('[data-split]').forEach(btn=>btn.onclick=()=>{slider.value=btn.dataset.split;slider.oninput();});
+  const tools=pavilion.querySelectorAll('[data-tool]');
+  tools.forEach((btn,i)=>btn.onclick=()=>{
+    tools.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));
+    pavilion.querySelectorAll('.pv-process [aria-live] p').forEach((item,j)=>item.hidden=i!==j);
+  });
+}
