@@ -1,0 +1,21 @@
+#view-projets .pdi{color:#eef5ff;line-height:1.55;overflow-wrap:anywhere}
+#view-projets .pdi header,#view-projets .pdi-tour{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(16px,3vw,40px);align-items:center}
+#view-projets .pdi header{position:static;background:none;padding:0;width:auto;height:auto;box-shadow:none;border:0}
+#view-projets .pdi h3{font:500 clamp(32px,4vw,54px)/1.1 Georgia,serif;margin:10px 0}
+#view-projets .pdi h4{font:500 clamp(23px,2.4vw,32px)/1.2 Georgia,serif;margin:26px 0 14px;color:#fcf1dc}
+#view-projets .pdi small,#view-projets .pdi dt,#view-projets .pdi summary{color:#ffd08c}
+#view-projets .pdi-tour{padding:clamp(12px,2vw,24px);background:#091729;border:1px solid #38536d;border-radius:14px;margin:22px 0}
+#view-projets .pdi figure{margin:0;min-width:0}
+#view-projets .pdi svg{display:block;width:100%;height:auto}
+#view-projets .pdi figcaption{font-size:13px;text-align:center}
+#view-projets .pdi-steps h4{margin:8px 0}
+#view-projets .pdi button{cursor:pointer!important;text-align:left;width:100%;display:block;padding:10px 14px;margin:7px 0 0;background:#14283f;border:1px solid #384f67;border-radius:8px;color:#eff5ff}
+#view-projets .pdi button[aria-pressed=true],#view-projets .pdi button:hover{border-color:#f6b65f;color:#ffd08c;background:#1f3043}
+#view-projets .pdi button span{display:block;color:#cadcea;font-size:15px;line-height:1.5;margin-top:5px}
+#pdi-action .selected circle{fill:#ffbf69;stroke:#ffe3ab;stroke-width:4}
+#pdi-action .selected text{fill:#0a1a2a}
+#view-projets .pdi dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:16px 0 32px}
+#view-projets .pdi dl div,#view-projets .pdi details{border-top:1px solid #446078;padding:12px 0}
+#view-projets .pdi dd{margin:6px 0;color:#cedbee}
+#view-projets .pdi summary{cursor:pointer!important;padding:10px 0}
+@media(max-width:820px){#view-projets .pdi header,#view-projets .pdi-tour{grid-template-columns:1fr}#view-projets .pdi figure{width:min(100%,400px);margin:auto}}
