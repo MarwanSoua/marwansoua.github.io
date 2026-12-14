@@ -1,0 +1,14 @@
+#view-projets .u11{color:#ceddeb;line-height:1.65}
+#view-projets .u11 section{padding:clamp(14px,3vw,32px);border:1px solid #344d64;background:linear-gradient(125deg,#142940,#091425);border-radius:20px;margin-top:24px}
+#view-projets .u11 h4{color:#f3f9ff;font-size:clamp(21px,3vw,32px);line-height:1.18;margin:10px 0}
+#view-projets .u11-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,1fr);gap:16px;align-items:center;margin:20px 0}
+#view-projets .u11-grid video,#view-projets .u11-grid svg{display:block;width:100%;margin:0;height:auto;border-radius:12px}
+#view-projets .u11-steps{display:grid;gap:6px;min-width:0}
+#view-projets .u11 button,#view-projets .pdi .u11-pick button{font-weight:600;line-height:1.35;font-family:inherit;font-size:15px;min-height:44px;background:#102338;border:1px solid #455e78;border-radius:10px;padding:10px 12px;color:#ebf6ff;text-align:left;cursor:pointer!important;white-space:normal}
+#view-projets .u11 button:is(:hover,[aria-pressed=true]),#view-projets .pdi .u11-pick button:is(:hover,[aria-pressed=true]){background:#14444a;border-color:#76dfcc;color:white}
+#view-projets .u11 button:focus-visible,#view-projets .pdi .u11-pick button:focus-visible{outline:3px solid #ffcf84;outline-offset:2px}
+#view-projets .u11 b{font:14px monospace;color:#86efdc;margin-right:8px}
+#view-projets .u11 summary{color:#8ce4d9;cursor:pointer!important;padding:10px 0}
+#view-projets .u11 small{color:#b4cadb}
+#view-projets .u11-pick{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:780px){#view-projets .u11-grid{grid-template-columns:minmax(0,1fr)}}

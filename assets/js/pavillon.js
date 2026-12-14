@@ -70,7 +70,7 @@ if(pavilion){
     requestAnimationFrame(()=>{pending=false;render(yaw,pitch,zoom);});
   }
   function change(action){
-    if(action==='home'){yaw=-.43;pitch=.29;zoom=1;}
+    if(action==='home'){yaw=-.43;pitch=initialPitch;zoom=1;}
     if(action==='top'){yaw=0;pitch=Math.PI/2;zoom=1;}
     if(action==='left')yaw-=.26;
     if(action==='right')yaw+=.26;
@@ -95,14 +95,30 @@ if(pavilion){
     pitch=Math.max(-1.57,Math.min(1.57,drag[3]+(e.clientY-drag[1])*3/view.clientHeight));refresh();
   };
   view.onlostpointercapture=()=>{drag=null;};
-  async function loadModel(){
+  let revision=0,initialPitch=.29;
+  const choices=pavilion.querySelectorAll('[data-mesh]');
+  choices.forEach(btn=>btn.onclick=()=>loadModel(btn.dataset.mesh));
+  async function loadModel(name='pavillon'){
+    const id=++revision;
+    msg.hidden=false;msg.textContent='Chargement…';
+    controls.forEach(btn=>btn.disabled=true);
     try{
-      const response=await fetch('assets/pavillon/pavillon.glb');
+      const response=await fetch('assets/pavillon/'+name+'.glb');
       if(!response.ok)throw Error('GLB');
-      render=makeRenderer(view,await response.arrayBuffer());
+      const data=await response.arrayBuffer();
+      if(id!==revision)return;
+      render=makeRenderer(view,data);
+      yaw=-.43;initialPitch=pitch=name==='arche'?-.56:.29;zoom=1;
+      choices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mesh===name)));
+      view.setAttribute('aria-label',choices.item([...choices].findIndex(x=>x.dataset.mesh===name)).textContent+' en 3D. Flèches pour tourner, plus et moins pour zoomer, Début pour réinitialiser.');
+      pavilion.querySelector('#pv-info').textContent={
+        pavillon:'Faites pivoter le pavillon pour examiner ses coupoles et ses façades.',
+        arche:'Observez la face intérieure de l’arche et le motif qui suit la courbure du toit.',
+        fenetre:'Zoomez sur le réseau de losanges qui se répète sur la fenêtre.'
+      }[name];
       render(yaw,pitch,zoom);msg.hidden=true;view.parentElement.classList.add('loaded');
       controls.forEach(btn=>btn.disabled=false);
-    }catch{msg.textContent='Maquette indisponible. La capture Unreal est visible ci-dessous.';}
+    }catch{if(id!==revision)return;controls.forEach(btn=>btn.disabled=!render);msg.textContent='Maquette indisponible. La capture Unreal est visible ci-dessous.';}
   }
   const article=pavilion.closest('[data-page]');
   const lazy=new MutationObserver(startWhenOpen);
