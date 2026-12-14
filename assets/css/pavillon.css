@@ -44,3 +44,17 @@
 #view-projets .pdi .pv-stage{background-image:url("../pavillon/vue.png"),radial-gradient(ellipse at 48% 65%,#253e54,#081526 80%);background-size:contain;background-repeat:no-repeat}
 #view-projets .pdi .pv-stage.loaded{background-image:radial-gradient(ellipse at 48% 65%,#253e54,#081526 80%)}
 #view-projets .pdi .pv-msg{background:#0b1c2f;padding:6px;left:10%;right:10%;top:40%;bottom:auto}
+#view-projets .pdi .pv-frame{padding-top:69%;background:#102436}
+#view-projets .pdi .pv-frame img:first-child{width:100%;margin:0;object-fit:contain}
+#view-projets .pdi .pv-frame .pv-before{object-fit:contain;background:#102436}
+#view-projets .pdi .pv-gallery,#view-projets .pdi .pv-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+#view-projets .pdi .pv-gallery figure,#view-projets .pdi .pv-method{width:100%;margin:0;border:1px solid #405672;border-radius:12px;background:#0d192c;overflow:hidden}
+#view-projets .pdi .pv-gallery img{width:100%;height:230px;display:block;object-fit:contain;background:#101e31}
+#view-projets .pdi .pv-gallery figcaption,#view-projets .pdi .pv-method{padding:14px}
+#view-projets .pdi .pv-methods{grid-template-columns:repeat(2,minmax(0,1fr))}
+#view-projets .pdi .pv-methods h5{font-size:1.04rem;color:#ffd08c;margin:0 0 6px}
+#view-projets .pdi .pv-jump{display:inline-flex;align-items:center;min-height:44px;color:#ffdfaa;text-decoration:underline;cursor:pointer!important}
+#view-projets .pdi .pv-jump:focus-visible{outline:2px solid #ffdfaa;outline-offset:3px}
+@media(max-width:680px){
+  #view-projets .pdi .pv-gallery,#view-projets .pdi .pv-methods{grid-template-columns:minmax(0,1fr)}
+}

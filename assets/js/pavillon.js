@@ -133,9 +133,24 @@ if(pavilion){
   const slider=pavilion.querySelector('#pv-split');
   slider.oninput=()=>pavilion.querySelector('.pv-frame').style.setProperty('--split',slider.value+'%');
   pavilion.querySelectorAll('[data-split]').forEach(btn=>btn.onclick=()=>{slider.value=btn.dataset.split;slider.oninput();});
-  const tools=pavilion.querySelectorAll('[data-tool]');
-  tools.forEach((btn,i)=>btn.onclick=()=>{
-    tools.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));
-    pavilion.querySelectorAll('.pv-process [aria-live] p').forEach((item,j)=>item.hidden=i!==j);
-  });
+  const scrollOptions = {behavior: 'instant', block: 'center'};
+  pavilion.querySelector('[data-pv-jump]').onclick = event => {
+    event.preventDefault();
+    choices[0].click();
+    view.focus({preventScroll: true});
+    view.scrollIntoView(scrollOptions);
+  };
+  pavilion.querySelector('.pv-jump:not([data-pv-jump]):not([data-pv-scene])').onclick = event => {
+    event.preventDefault();
+    const heading = pavilion.querySelector('#pv-details-title');
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView(scrollOptions);
+  };
+  pavilion.querySelector('[data-pv-scene]').onclick = event => {
+    event.preventDefault();
+    pavilion.querySelector('[data-split="0"]').click();
+    slider.focus({preventScroll: true});
+    slider.scrollIntoView(scrollOptions);
+  };
 }
