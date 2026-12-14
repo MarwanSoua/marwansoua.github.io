@@ -130,9 +130,25 @@ if(pavilion){
   }
   lazy.observe(article,{attributes:true,attributeFilter:['hidden']});
   startWhenOpen();
-  const slider=pavilion.querySelector('#pv-split');
-  slider.oninput=()=>pavilion.querySelector('.pv-frame').style.setProperty('--split',slider.value+'%');
-  pavilion.querySelectorAll('[data-split]').forEach(btn=>btn.onclick=()=>{slider.value=btn.dataset.split;slider.oninput();});
+  const hallSlider = pavilion.querySelector('#pv-split');
+  pavilion.querySelectorAll('[data-photo-compare]').forEach(comparison => {
+    const slider = comparison.querySelector('[data-compare-slider]');
+    const frame = comparison.querySelector('.pv-frame');
+    const syncSplit = () => {
+      frame.style.setProperty('--split', slider.value + '%');
+      slider.setAttribute('aria-valuetext', slider.value + ' % de la photo de référence');
+    };
+
+    slider.addEventListener('input', syncSplit);
+    comparison.querySelectorAll('[data-split]').forEach(button => {
+      button.addEventListener('click', () => {
+        slider.value = button.dataset.split;
+        syncSplit();
+      });
+    });
+    syncSplit();
+  });
+
   const scrollOptions = {behavior: 'instant', block: 'center'};
   pavilion.querySelector('[data-pv-jump]').onclick = event => {
     event.preventDefault();
@@ -149,8 +165,8 @@ if(pavilion){
   };
   pavilion.querySelector('[data-pv-scene]').onclick = event => {
     event.preventDefault();
-    pavilion.querySelector('[data-split="0"]').click();
-    slider.focus({preventScroll: true});
-    slider.scrollIntoView(scrollOptions);
+    pavilion.querySelector('.pv-compare [data-split="0"]').click();
+    hallSlider.focus({preventScroll: true});
+    hallSlider.scrollIntoView(scrollOptions);
   };
 }

@@ -67,3 +67,21 @@
 @media(min-width:681px) and (max-width:980px){
   #view-projets .pdi .pv-meshy-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+#view-projets .pdi .pv-meshy-gallery{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+}
+#view-projets .pdi .pv-object-compare{padding:14px}
+#view-projets .pdi .pv-object-compare figcaption{padding:0 0 10px}
+#view-projets .pdi .pv-object-compare h5{font-size:1.04rem;color:#ffd08c;margin:0 0 6px}
+#view-projets .pdi .pv-object-compare p{margin:0}
+#view-projets .pdi .pv-object-compare .pv-frame{padding-top:72%}
+#view-projets .pdi .pv-object-compare .pv-frame img{height:100%;object-fit:contain}
+#view-projets .pdi .pv-object-compare .pv-before{background:#101e31}
+#view-projets .pdi .pv-compare-label{display:flex;justify-content:space-between;gap:8px;font-size:.81rem;margin:10px 0 0}
+#view-projets .pdi [data-compare-slider]{margin:0;display:block;width:100%;height:44px;accent-color:#ffc36f;cursor:ew-resize!important}
+#view-projets .pdi .pv-object-compare .pv-controls{margin:0}
+#view-projets .pdi .pv-object-compare .pv-controls button{min-height:44px}
+@media(max-width:680px){
+  #view-projets .pdi .pv-meshy-gallery{grid-template-columns:minmax(0,1fr)}
+}
