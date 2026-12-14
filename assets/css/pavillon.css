@@ -58,3 +58,12 @@
 @media(max-width:680px){
   #view-projets .pdi .pv-gallery,#view-projets .pdi .pv-methods{grid-template-columns:minmax(0,1fr)}
 }
+#view-projets .pdi .pv-compare .pv-frame{padding-top:100%}
+#view-projets .pdi .pv-extra-archive img{display:block;width:100%;height:auto;border-radius:10px}
+#view-projets .pdi .pv-meshy-gallery a{display:block;cursor:zoom-in!important}
+#view-projets .pdi .pv-meshy-gallery a:focus-visible{outline:3px solid #ffd08c;outline-offset:-3px}
+#view-projets .pdi .pv-meshy-gallery img{height:clamp(170px,20vw,245px)}
+#view-projets .pdi .pdi-tour svg{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+@media(min-width:681px) and (max-width:980px){
+  #view-projets .pdi .pv-meshy-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

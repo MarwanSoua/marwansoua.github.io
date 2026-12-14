@@ -739,7 +739,7 @@
 <link rel="stylesheet" href="assets/css/profile-v13.css?v=1.3.3">
 <link rel="stylesheet" href="assets/css/profile-v14.css?v=1.4.1">
 <link rel="stylesheet" href="assets/css/projects-v17.css?v=1.9">
-<link rel="stylesheet" href="assets/css/pavillon.css?v=112"><link rel="stylesheet" href="assets/css/unity.css">
+<link rel="stylesheet" href="assets/css/pavillon.css?v=113"><link rel="stylesheet" href="assets/css/unity.css">
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -957,12 +957,14 @@
 <p>Le plafond à motifs, les vitrines et la statue équestre permettent de comparer l’organisation de l’espace. Les perspectives diffèrent entre les deux vues.</p>
 <label for="pv-split">Déplacer la séparation</label>
 <input id="pv-split" type="range" min="0" max="100" value="48">
-<div class="pv-controls"><button type="button" data-split="100">Gravure</button><button type="button" data-split="48">Comparer</button><button type="button" data-split="0">Unreal</button></div>
-<small>À gauche, une gravure d’époque. À droite, la scène dans Unreal Engine. Utilise le curseur pour observer les mêmes éléments sous deux angles.</small></div>
+<div class="pv-controls"><button type="button" data-split="100">Photo d’archive</button><button type="button" data-split="48">Comparer</button><button type="button" data-split="0">Unreal</button></div>
+<small>À gauche, la photographie du hall de l’Exposition universelle. À droite, la capture Unreal Engine. Déplace la séparation pour comparer la voûte, le pavillon, la statue et les vitrines.</small></div>
 <figure><div class="pv-frame"><img src="assets/pavillon/unreal.webp" alt="Dans Unreal, le pavillon est implanté au fond du hall, derrière les vitrines et la statue." loading="lazy">
-<img src="assets/pavillon/section-indienne-1878.webp" class="pv-before" alt="Gravure de 1878 montrant le pavillon, les vitrines et la statue équestre sous la verrière." loading="lazy"><i></i></div>
-<figcaption><cite>La section indienne, Exposition universelle, 1878, Paris</cite> · Gravure d’archive et capture Unreal Engine</figcaption></figure>
+<img src="assets/pavillon/hall-archive.webp" class="pv-before" alt="Photographie d’archive du hall de la section indienne avec le pavillon au fond, la statue équestre à droite et les vitrines au premier plan." loading="lazy"><i></i></div>
+<figcaption>Hall de la section indienne, Exposition universelle de Paris de 1878 · Photographie d’archive et capture Unreal Engine</figcaption></figure>
 </section>
+<details class="pv-extra-archive"><summary>Voir aussi la gravure de la section indienne</summary>
+<figure><img src="assets/pavillon/section-indienne-1878.webp" alt="Gravure de la section indienne avec le pavillon, la statue et les vitrines dans le hall" loading="lazy" width="768" height="407"><figcaption><cite>La section indienne, Exposition universelle, 1878, Paris</cite></figcaption></figure></details>
 <section class="pv-process" aria-labelledby="pv-process-title">
 <span class="p17-kicker">03　/　Fabrication</span>
 <h4 id="pv-process-title">Des références au décor 3D</h4>
@@ -976,43 +978,40 @@
 <section class="pv-process" aria-labelledby="pv-meshy-title">
 <span class="p17-kicker">04　/　Génération 3D</span>
 <h4 id="pv-meshy-title">Essais avec Meshy AI</h4>
-<p>J’ai expérimenté deux façons de générer un modèle d’objet à partir de références historiques, avec une image ou avec une description écrite.</p>
-<div class="pv-methods pv-experiments">
-<div class="pv-method"><h5>À partir d’une image</h5><p>J’ai utilisé des images de référence comme point de départ pour générer un volume 3D.</p></div>
-<div class="pv-method"><h5>À partir d’une description</h5><p>J’ai notamment travaillé à partir de la description d’un encrier Kulumdan. Le texte d’époque décrit une forme de gondole avec une poupe en forme de paon et une queue en éventail.</p><small>Source historique · <cite>L’Exposition de Paris</cite>, p. 174</small></div>
+<p>J’ai testé la génération 3D à partir de références historiques, par image et par description écrite. Ces six captures montrent les premières maquettes produites avec Meshy AI. J’ai comparé les formes obtenues aux références avant d’envisager des retouches dans Blender.</p>
+<div class="pv-gallery pv-meshy-gallery">
+<figure><a href="assets/pavillon/meshy-cavalier.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture Meshy — Cavalier et cheval"><img src="assets/pavillon/meshy-cavalier.webp" alt="Capture Meshy du cavalier et du cheval de trois quarts" loading="lazy"></a><figcaption><strong>Cavalier et cheval</strong><br>Les proportions et la posture sont reconnaissables. Les médailles et les ornements fins sont lissés.</figcaption></figure>
+<figure><a href="assets/pavillon/meshy-socle.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture Meshy — Socle"><img src="assets/pavillon/meshy-socle.webp" alt="Capture Meshy du socle de la statue et de ses panneaux sculptés" loading="lazy"></a><figcaption><strong>Socle</strong><br>La génération restitue les volumes du socle. Les décors latéraux demandent une lecture plus précise de la référence.</figcaption></figure>
+<figure><a href="assets/pavillon/meshy-blason.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture Meshy — Blason"><img src="assets/pavillon/meshy-blason.webp" alt="Capture Meshy du blason avec deux lions" loading="lazy"></a><figcaption><strong>Blason</strong><br>Le modèle a généré deux lions. La référence montre un lion et une licorne.</figcaption></figure>
+<figure><a href="assets/pavillon/meshy-bas-relief.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture Meshy — Bas-relief"><img src="assets/pavillon/meshy-bas-relief.webp" alt="Représentation générée du panneau sculpté" loading="lazy"></a><figcaption><strong>Bas-relief</strong><br>À partir d’une source peu lisible, le modèle propose un relief dont les figures restent approximatives.</figcaption></figure>
+<figure><a href="assets/pavillon/meshy-vase.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture Meshy — Vase monumental"><img src="assets/pavillon/meshy-vase.webp" alt="Capture Meshy d’un vase à deux anses" loading="lazy"></a><figcaption><strong>Vase monumental</strong><br>La silhouette est reconnaissable. Les visages sculptés et les motifs de la base diffèrent de la référence.</figcaption></figure>
+<figure><a href="assets/pavillon/meshy-horloge.webp" target="_blank" rel="noopener" aria-label="Agrandir la capture Meshy — Horloge monumentale"><img src="assets/pavillon/meshy-horloge.webp" alt="Capture Meshy de l’horloge monumentale" loading="lazy"></a><figcaption><strong>Horloge monumentale</strong><br>Plusieurs essais ont restitué la silhouette. Des parties manquantes ou déformées motivaient l’idée de combiner les modèles dans Blender.</figcaption></figure>
 </div>
+<small>Captures des essais · Dossier <cite>Pavillon des Indes</cite>, p. 3 à 14</small>
+<details><summary>Autre piste explorée à partir d’un texte</summary>
+<p>L’encrier Kulumdan est décrit comme une gondole avec une poupe en forme de paon et une queue en éventail. Cette description servait de référence pour explorer la génération 3D par texte.</p>
+<small><cite>L’Exposition de Paris</cite>, p. 174</small></details>
 </section>
 
 <section class="pdi-tour" aria-label="Parcours envisagé">
 <figure>
-<svg viewBox="0 0 460 356" role="img" aria-label="Plan schématique du hall. Le parcours traverse les vitrines, longe la statue et rejoint le pavillon.">
-<defs>
-<pattern id="pdi-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#26445e" stroke-width=".7"/></pattern>
-<pattern id="pdi-lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#e8aa58" stroke-width="2" opacity=".3"/></pattern>
-</defs>
-<rect width="460" height="356" fill="url(#pdi-grid)"/>
-<g fill="none" stroke="#53718a"><path d="M16 40V16H44M416 16H444V40M16 316V340H44M416 340H444V316"/><path d="M72 318V27H388V318H252M207 318H72" stroke-dasharray="3 5"/></g>
-<path d="M126 39H334V88H291V103H258V115H202V103H169V88H126Z" fill="url(#pdi-lines)" stroke="#ffbf69" stroke-width="2"/>
-<g fill="#234862" stroke="#80b6c8" stroke-width="1.5"><rect x="113" y="134" width="55" height="15"/><rect x="285" y="130" width="58" height="15"/><rect x="174" y="161" width="17" height="45"/><rect x="174" y="218" width="17" height="43"/><rect x="288" y="242" width="17" height="41"/><rect x="109" y="267" width="43" height="15"/></g>
-<g fill="#d9e8f4" font-size="12" font-family="system-ui" text-anchor="middle" letter-spacing="1">
-<text x="230" y="70" fill="#ffce88" font-weight="700">PAVILLON</text>
-<text x="129" y="215">Vitrines</text><text x="311" y="223">Statue</text>
-<text x="230" y="340">Entrée</text></g>
-<g stroke="#dec69f" fill="#473e39"><rect x="290" y="159" width="42" height="48"/><ellipse cx="311" cy="183" rx="12" ry="17"/></g>
-<path d="M230 314V247L246 193L221 145H196" fill="none" stroke="#ffbf69" stroke-width="2.5" stroke-dasharray="5 5"/>
-<g id="pdi-action" fill="#0b1a2e" stroke="#ffbf69" stroke-width="2" font-family="system-ui" font-weight="700" font-size="15" text-anchor="middle">
-<g class="selected" transform="translate(230 284)"><circle r="16"/><text y="5" stroke="none" fill="#ffd08c">1</text></g><g class="" transform="translate(246 193)"><circle r="16"/><text y="5" stroke="none" fill="#ffd08c">2</text></g><g class="" transform="translate(221 145)"><circle r="16"/><text y="5" stroke="none" fill="#ffd08c">3</text></g>
+<svg viewBox="0 0 767 564" role="img" aria-label="Plan de travail du hall. Le tracé part du côté du kiosque, passe entre les vitrines et la statue et se dirige vers le pavillon.">
+<image href="assets/pavillon/plan-visite.webp" x="0" y="0" width="767" height="564"/>
+<g id="pdi-action" fill="#0b1a2e" stroke="#ffbf69" stroke-width="3" font-family="system-ui" font-weight="700" font-size="24" text-anchor="middle">
+<g class="selected" transform="translate(550 299)"><circle r="22"/><text y="8" stroke="none" fill="#ffd08c">1</text></g>
+<g transform="translate(419 298)"><circle r="22"/><text y="8" stroke="none" fill="#ffd08c">2</text></g>
+<g transform="translate(304 298)"><circle r="22"/><text y="8" stroke="none" fill="#ffd08c">3</text></g>
 </g>
 </svg>
-<figcaption>Plan du parcours prévu · Schéma sans échelle</figcaption>
+<figcaption>Plan de travail tiré du dossier Pavillon des Indes · Repères interactifs ajoutés pour le portfolio</figcaption>
 </figure>
 <div class="pdi-steps">
 <span class="p17-kicker">05　/　Parcours envisagé</span>
 <h4>Du hall aux collections</h4>
-<p>Ce plan illustre les trois arrêts prévus pour une visite d’environ cinq minutes. Le parcours guidé est resté au stade du scénario.</p>
-<button type="button" data-stop="1" aria-pressed="true">01　Observer le hall<span >Depuis l’entrée, le visiteur découvre les motifs du plafond, les vitrines et la silhouette du pavillon.</span></button>
-<button type="button" data-stop="2" aria-pressed="false">02　Rejoindre la statue<span hidden>En avançant entre les vitrines, le visiteur rejoint la statue équestre du prince de Galles et observe la façade.</span></button>
-<button type="button" data-stop="3" aria-pressed="false">03　Examiner les collections<span hidden>Une dernière halte près de la vitrine permet de découvrir les objets présentés à l’exposition.</span></button>
+<p>J’ai croisé les photographies d’époque pour situer le pavillon, le kiosque, la statue, les vitrines et les deux grands pots. La flèche rouge indique le trajet envisagé vers le pavillon.</p>
+<button type="button" data-stop="1" aria-pressed="true">01　S’orienter depuis le kiosque<span >Le visiteur regarde vers le pavillon, tandis que le kiosque se trouve derrière lui.</span></button>
+<button type="button" data-stop="2" aria-pressed="false">02　Passer près de la statue<span hidden>Le trajet passe entre la statue équestre et les vitrines.</span></button>
+<button type="button" data-stop="3" aria-pressed="false">03　Approcher le pavillon<span hidden>Le pavillon se trouve face au visiteur, au bout du passage entre les vitrines.</span></button>
 
 </div>
 </section>
