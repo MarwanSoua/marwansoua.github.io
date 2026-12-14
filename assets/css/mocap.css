@@ -1,0 +1,23 @@
+#view-projets .mocap-page .mocap-intro{max-width:70ch}
+#view-projets .mocap-block{margin:24px 0;padding:clamp(14px,3vw,26px);border:1px solid #405672;border-radius:16px;background:#0d192c}
+#view-projets .mocap-block h4{margin:0 0 8px}
+#view-projets .mocap-selector{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+#view-projets .mocap-selector[hidden],#view-projets .mocap-demo[hidden]{display:none}
+#view-projets .mocap-selector button{min-height:44px;padding:8px 14px;border:1px solid #587492;border-radius:9px;color:#eef6ff;background:#172b44;cursor:pointer!important}
+#view-projets .mocap-selector button[aria-pressed=true]{color:#091729;background:#ffc36f;border-color:#ffc36f}
+#view-projets .mocap-selector button:focus-visible{outline:2px solid #ffdfaa;outline-offset:3px}
+#view-projets .mocap-demo{margin:14px 0 0}
+#view-projets .mocap-page .mocap-demo video{width:100%;height:auto;max-height:none;aspect-ratio:1280/550;object-fit:contain;margin:0}
+#view-projets .mocap-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 12px;color:#c1d5e8;font-size:.81rem;text-align:center}
+#view-projets .mocap-demo figcaption{color:#dbe8f5}
+#view-projets .mocap-pipeline{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#view-projets .mocap-pipeline li{border:1px solid #49627c;background:#14253b;border-radius:10px;padding:12px}
+#view-projets .mocap-pipeline strong{color:#ffd08c}
+#view-projets .mocap-pipeline p{margin:6px 0 0}
+@media(max-width:820px){
+  #view-projets .mocap-pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  #view-projets .mocap-selector button{flex:1 1 auto;padding-inline:8px}
+  #view-projets .mocap-pipeline{grid-template-columns:minmax(0,1fr)}
+}
