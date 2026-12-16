@@ -76,3 +76,13 @@
 @media (max-width: 650px) {
   #view-projets .u17-calibration { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
+
+#view-projets .u16 .street-evidence { max-width: 480px; }
+#view-projets .street-evidence img {
+  display: block;
+  width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #091425;
+}
