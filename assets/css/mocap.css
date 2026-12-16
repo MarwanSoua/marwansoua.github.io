@@ -61,3 +61,17 @@
 #view-projets .mocap-findings > div { margin-block: 12px; }
 #view-projets .mocap-findings dt { font-weight: 700; color: #ffd08c; }
 #view-projets .mocap-findings dd { margin: 4px 0; }
+
+#view-projets .mocap-thumbnail {
+  display: grid;
+  place-items: center;
+  background: #091425;
+}
+#view-projets .mocap-thumbnail video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 550;
+  object-fit: contain;
+  margin: 0;
+}

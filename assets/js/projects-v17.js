@@ -11,6 +11,7 @@ function renderRoute({focus=false,restore=false}={}){
  if(modal.open)modal.close();
  if($('#p19-media-dialog')?.open)$('#p19-media-dialog').close();
  if(id!==1)stopAuto();current=id;catalog.hidden=!!id;detail.hidden=!id;
+ if(catalog.hidden)catalog.querySelectorAll('video').forEach(video=>video.pause());
  $$('[data-page]').forEach(p=>{p.hidden=Number(p.dataset.page)!==id;if(p.hidden)p.querySelectorAll('video').forEach(v=>v.pause());});
  if(id){$('#p17-select').value=String(id);$('#p17-prev').disabled=order.indexOf(id)===0;$('#p17-next').disabled=order.indexOf(id)===order.length-1;
  const section=m?.[2]&&id===1?document.getElementById('p17-'+m[2]):null;
