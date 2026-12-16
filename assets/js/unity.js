@@ -68,3 +68,18 @@ if (page?.classList.contains('u16')) {
   }
   comparePan();
 }
+
+for (const group of page?.querySelectorAll('[data-u17-panel-group]') ?? []) {
+  const options = [...group.querySelectorAll('button[aria-controls]')];
+  const markers = group.querySelectorAll('.u17-location');
+  options.forEach((button, selected) => {
+    button.addEventListener('click', () => {
+      options.forEach((option, index) => {
+        const active = index === selected;
+        option.setAttribute('aria-pressed', String(active));
+        document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+        markers[index]?.toggleAttribute('hidden', !active);
+      });
+    });
+  });
+}

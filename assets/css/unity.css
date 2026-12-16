@@ -45,3 +45,34 @@
   #view-projets .u16 .u16-cards,#view-projets .u16-gallery{grid-template-columns:minmax(0,1fr)}
 }
 #view-projets .u16 section{scroll-margin-top:100px}
+
+#view-projets .u16-feature {
+  margin: 20px 0;
+  padding: clamp(12px, 2.5vw, 22px);
+  border: 1px solid #455e78;
+  border-radius: 14px;
+  background: #0a192b;
+}
+#view-projets .u16-feature > h5:first-child { margin-top: 0; }
+#view-projets .u17-diagram,
+#view-projets .u17-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+#view-projets .u17-photo img {
+  max-height: 340px;
+  object-fit: contain;
+  background: #091425;
+}
+#view-projets .u17-calibration {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 14px;
+}
+#view-projets .u17-calibration .u16-gallery { grid-template-columns: minmax(0, 1fr); }
+#view-projets .u16 [data-u17-panel-group] [hidden] { display: none; }
+@media (max-width: 650px) {
+  #view-projets .u17-calibration { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

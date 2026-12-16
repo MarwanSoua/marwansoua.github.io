@@ -739,7 +739,7 @@
 <link rel="stylesheet" href="assets/css/profile-v13.css?v=1.3.3">
 <link rel="stylesheet" href="assets/css/profile-v14.css?v=1.4.1">
 <link rel="stylesheet" href="assets/css/projects-v17.css?v=1.9">
-<link rel="stylesheet" href="assets/css/pavillon.css?v=115"><link rel="stylesheet" href="assets/css/unity.css?v=116">
+<link rel="stylesheet" href="assets/css/pavillon.css?v=115"><link rel="stylesheet" href="assets/css/unity.css?v=117">
 <link rel="stylesheet" href="assets/css/mocap.css">
 </head>
 <body>
@@ -1108,10 +1108,47 @@
 <button type="button" style="--x:72%;--y:78%" data-u16-spot="2" aria-label="3. Piétons et animations" aria-pressed="false" aria-controls="u16-spot-2">3</button>
 <button type="button" style="--x:43%;--y:88%" data-u16-spot="3" aria-label="4. Trottoirs et suivi des pieds" aria-pressed="false" aria-controls="u16-spot-3">4</button></div>
 <figcaption>Vue générale de la scène Unity · Fig. 21. Les repères ouvrent les détails du prototype.</figcaption></figure>
+<div class="u16-feature">
+<h5>Franchir deux vraies marches</h5>
+<p>Deux plateformes physiques matérialisent les trottoirs. L’utilisateur descend une marche, traverse au niveau du sol, puis remonte sur la seconde plateforme. La hauteur et la position des deux bordures virtuelles doivent correspondre aux marches réelles pour que le pied rencontre le relief là où il apparaît dans le casque.</p>
+<figure data-u17-panel-group>
+<svg class="u17-diagram" viewBox="0 0 640 164" role="img" aria-labelledby="u17-crossing-title">
+<title id="u17-crossing-title">Coupe schématique des deux plateformes et de la chaussée virtuelle</title>
+<rect width="640" height="164" fill="#091827"/>
+<path d="M22 64H165V108H475V64H618V136H22Z" fill="#20354b"/>
+<path d="M22 64H165V108H475V64H618" fill="none" stroke="#91dacd" stroke-width="4" stroke-dasharray="9 5"/>
+<g fill="#e1effa" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24">
+<text x="92" y="46">Départ</text><text x="320" y="91">Chaussée</text><text x="548" y="46">Arrivée</text>
+</g>
+<circle class="u17-location" cx="165" cy="64" r="13" fill="#ffc670" stroke="#091827" stroke-width="3"/>
+<circle class="u17-location" cx="320" cy="108" r="13" fill="#ffc670" stroke="#091827" stroke-width="3" hidden/>
+<circle class="u17-location" cx="475" cy="64" r="13" fill="#ffc670" stroke="#091827" stroke-width="3" hidden/>
+</svg>
+<figcaption>Vue de profil, sans échelle. Le tracé représente le relief virtuel superposé à l’installation physique.</figcaption>
+<div class="u16-nav" role="group" aria-label="Étapes du franchissement">
+<button type="button" aria-pressed="true" aria-controls="u17-descente">Descendre</button>
+<button type="button" aria-pressed="false" aria-controls="u17-sol">Traverser</button>
+<button type="button" aria-pressed="false" aria-controls="u17-montee">Remonter</button>
+</div>
+<div class="u17-caption" aria-live="polite">
+<p id="u17-descente">La botte virtuelle aide à situer le pied par rapport au bord de la première marche avant de poser le pied au sol.</p>
+<p id="u17-sol" hidden>Entre les deux plateformes, le sol réel correspond au niveau de la chaussée virtuelle.</p>
+<p id="u17-montee" hidden>La bordure du trottoir d’arrivée doit apparaître à l’endroit où le pied remonte sur la seconde plateforme.</p>
+</div>
+</figure>
+<div class="u17-calibration">
+<dl class="u16-rows">
+<div><dt>Recaler les trottoirs</dt><dd>Un Vive Tracker posé sur une plateforme sert de référence à la scène. Les deux marches doivent être placées selon la hauteur et l’écartement représentés dans Unity.</dd></div>
+<div><dt>Calibrer chaque botte</dt><dd>Un tracker fixé à chaque pied pilote une botte dans Unity, via <code>SteamVR_Behavior_Pose</code>. Les réglages <code>TransformAdjuster</code> et <code>SliderController</code> ajustent la translation et la rotation sur les trois axes.</dd></div>
+<div><dt>Vérifier la visibilité des pieds</dt><dd>Le champ de vision du casque peut obliger à baisser davantage la tête. En rotation, le décalage entre le tracker et le pivot local de la botte peut devenir visible.</dd></div>
+</dl>
+<div class="u16-gallery"><figure><a href="assets/unity/fig-34.webp" target="_blank" rel="noopener"><img src="assets/unity/fig-34.webp" alt="Écran Unity pour régler les bottes virtuelles en position et en rotation." loading="lazy"></a><figcaption>Écran de calibration des pieds · Fig. 34</figcaption></figure></div>
+</div>
+</div>
 <div class="u16-spot-notes" aria-live="polite">
-<div id="u16-spot-0"><h5>Feux et trafic</h5><p><code>feu_pieton</code> synchronise la signalisation routière et piétonne. <code>CarMovement2</code> suit des trajets prédéfinis, interpole la rotation aux intersections et arrête les voitures à l’approche du passage au rouge ou à l’orange. <code>apparaitre_voiture2</code> déclenche leur apparition. Le rapport décrit aussi un son moteur avec effet Doppler.</p></div>
+<div id="u16-spot-0"><h5>Feux et trafic</h5><p><code>feu_pieton</code> synchronise la signalisation routière et piétonne. <code>CarMovement2</code> suit des trajets prédéfinis, interpole la rotation aux intersections et arrête les voitures à l’approche du passage au rouge ou à l’orange. <code>apparaitre_voiture2</code> déclenche leur apparition. Le rapport décrit aussi un son moteur avec effet Doppler. Le professionnel peut déclencher le klaxon depuis le panneau de commande.</p></div>
 <div id="u16-spot-1"><h5>Décor urbain</h5><p>La chaussée est construite dans Unity. Le passage est identifié par une zone et un <code>BoxCollider</code>. Les textures et les façades s’appuient sur des ressources Bridge. Les feux ont été adaptés et les lampadaires réagissent au mode jour ou nuit.</p></div>
-<div id="u16-spot-2"><h5>Piétons et animations</h5><p>Les personnages Mixamo suivent des points de passage avec <code>NavMeshAgent</code> et s’arrêtent selon le feu piéton. L’Animator Controller combine les états arrêt et marche. La vitesse d’animation est adaptée pour limiter le glissement visuel.</p></div>
+<div id="u16-spot-2"><h5>Piétons et animations</h5><p>Les personnages Mixamo suivent des points de passage avec <code>NavMeshAgent</code> et s’arrêtent selon le feu piéton. L’Animator Controller combine les états arrêt et marche. La vitesse d’animation est adaptée pour limiter le glissement visuel. Le système redirige les piétons entre eux. Le participant peut traverser leur représentation virtuelle, car aucune collision avec lui n’est gérée dans ce prototype.</p></div>
 <div id="u16-spot-3"><h5>Trottoirs et suivi des pieds</h5><p>Un Vive Tracker par pied pilote une botte via <code>SteamVR_Behavior_Pose</code>. Un troisième tracker, placé sur une plateforme, sert de référence pour recaler la scène. Les offsets des bottes sont réglables en translation et rotation sur X, Y et Z avec <code>TransformAdjuster</code> et <code>SliderController</code>.</p></div>
 </div>
 <h5>Comprendre le cycle des feux</h5>
@@ -1135,12 +1172,23 @@
 <section id="u16-cuisine" aria-labelledby="u16-cuisine-title">
 <h4 id="u16-cuisine-title" tabindex="-1">Cuisine tangible</h4>
 <p>L’utilisateur saisit une vraie poêle, la place sous un aliment virtuel pour le récupérer, puis le déplace. L’opérateur peut déclencher ou arrêter une alarme au cours de l’exercice.</p>
-<div class="u16-gallery"><figure><a href="assets/unity/fig-36.webp" target="_blank" rel="noopener" aria-label="Agrandir : Vue en jeu, mains et poêle suivie"><img src="assets/unity/fig-36.webp" alt="Vue en jeu, mains et poêle suivie" loading="lazy" decoding="async"></a><figcaption>Vue en jeu, mains et poêle suivie · Fig. 36</figcaption></figure></div><h5>Comparer la vue dans le casque et le geste filmé</h5>
+<div class="u16-gallery"><figure><a href="assets/unity/fig-36.webp" target="_blank" rel="noopener" aria-label="Agrandir : Vue en jeu, mains et poêle suivie"><img src="assets/unity/fig-36.webp" alt="Vue en jeu, mains et poêle suivie" loading="lazy" decoding="async"></a><figcaption>Vue en jeu, mains et poêle suivie · Fig. 36</figcaption></figure></div><h5>Comparer la vue dans le casque et le geste filmé</h5><p>Observe la main qui saisit la poêle réelle, puis le mouvement transmis au modèle Unity. Le chapitre « Placer le steak » montre la récupération de l’aliment, et « Incliner la poêle » permet de suivre le mouvement de la poêle et de son contenu.</p>
 <div class="u11-grid"><video controls playsinline preload="metadata" poster="videos/cuisine.jpg" src="videos/vr-pc-cuisine.mp4" aria-label="Démonstration du prototype de cuisine en double vue"></video>
-<div class="u11-steps" role="group" aria-label="Accès direct aux gestes"><button data-sec="2"><b>00:02</b> Bouger les doigts</button><button data-sec="12"><b>00:12</b> Soulever la poêle</button><button data-sec="22"><b>00:22</b> Placer le steak</button><button data-sec="32"><b>00:32</b> Incliner la poêle</button><button data-sec="47"><b>00:47</b> Passer à l’assiette</button></div></div><h5>Du scan de pièce à la scène Unity</h5>
-<p>Le scan d’un appartement a été importé en FBX avec des éléments séparés. L’équipe a retenu la cuisine et une table du salon, déplacé les murs pour agrandir la pièce et réagencé le mobilier. Le rapport cite Polycam pour la démarche de scan.</p>
-<div class="u16-gallery"><figure><a href="assets/unity/fig-39.webp" target="_blank" rel="noopener" aria-label="Agrandir : Scan de départ de l’appartement"><img src="assets/unity/fig-39.webp" alt="Scan de départ de l’appartement" loading="lazy" decoding="async"></a><figcaption>Scan de départ de l’appartement · Fig. 39</figcaption></figure><figure><a href="assets/unity/fig-37.webp" target="_blank" rel="noopener" aria-label="Agrandir : Cuisine réaménagée dans Unity"><img src="assets/unity/fig-37.webp" alt="Cuisine réaménagée dans Unity" loading="lazy" decoding="async"></a><figcaption>Cuisine réaménagée dans Unity · Fig. 37</figcaption></figure></div><h5>Faire correspondre les éléments physiques et virtuels</h5>
-<dl class="u16-rows"><div><dt>Leap Motion → mains virtuelles</dt><dd>Le capteur fixé au casque suit les mains. Le package Ultraleap intègre ces données dans Unity, avec des variantes pour les mains seules ou avec l’avant-bras. Occlusions, reflets et éloignement peuvent dégrader le suivi.</dd></div><div><dt>Tracker de table → recalage</dt><dd>Un repère près d’un pied de la table roulante pilote son repère virtuel et sert au recalage de la scène.</dd></div><div><dt>Tracker de poêle → modèle Unity</dt><dd>Le tracker est prévu près de la jonction du manche et du récipient. Il pilote le mouvement du modèle, dont la surface de collision interagit avec les objets virtuels.</dd></div></dl><div class="u16-gallery"><figure><a href="assets/unity/fig-13.webp" target="_blank" rel="noopener" aria-label="Agrandir : Leap Motion monté sur le casque"><img src="assets/unity/fig-13.webp" alt="Leap Motion monté sur le casque" loading="lazy" decoding="async"></a><figcaption>Leap Motion monté sur le casque · Fig. 13</figcaption></figure><figure><a href="assets/unity/fig-42.webp" target="_blank" rel="noopener" aria-label="Agrandir : Table physique et emplacement du tracker"><img src="assets/unity/fig-42.webp" alt="Table physique et emplacement du tracker" loading="lazy" decoding="async"></a><figcaption>Table physique et emplacement du tracker · Fig. 42</figcaption></figure></div><h5>Déclencher les interactions</h5>
+<div class="u11-steps" role="group" aria-label="Accès direct aux gestes"><button data-sec="2"><b>00:02</b> Bouger les doigts</button><button data-sec="12"><b>00:12</b> Soulever la poêle</button><button data-sec="22"><b>00:22</b> Placer le steak</button><button data-sec="32"><b>00:32</b> Incliner la poêle</button><button data-sec="47"><b>00:47</b> Passer à l’assiette</button></div></div><div class="u16-feature" data-u17-panel-group>
+<h5>Du scan d’appartement à la cuisine Unity</h5>
+<div class="u16-nav" role="group" aria-label="Étapes d’aménagement de la cuisine">
+<button type="button" aria-pressed="true" aria-controls="u17-scan">Scan d’origine</button>
+<button type="button" aria-pressed="false" aria-controls="u17-table">Table du salon</button>
+<button type="button" aria-pressed="false" aria-controls="u17-cuisine">Cuisine réaménagée</button>
+</div>
+<div aria-live="polite">
+<figure class="u17-photo" id="u17-scan"><a href="assets/unity/fig-39.webp" target="_blank" rel="noopener"><img src="assets/unity/fig-39.webp" alt="Vue de dessus du scan de l’appartement." loading="lazy" decoding="async"></a><figcaption>Le FBX importé dans Unity contenait les murs et meubles sous forme d’éléments séparés. L’équipe a retenu la zone cuisine de l’appartement. · Fig. 39</figcaption></figure>
+<figure class="u17-photo" id="u17-table" hidden><a href="assets/unity/fig-42.webp" target="_blank" rel="noopener"><img src="assets/unity/fig-42.webp" alt="Table roulante du laboratoire et gros plan de son tracker." loading="lazy" decoding="async"></a><figcaption>Le décor réutilise une table issue du scan du salon. Dans le laboratoire, le tracker fixé au pied de la table roulante sert au recalage de la table virtuelle et du décor. · Fig. 42</figcaption></figure>
+<figure class="u17-photo" id="u17-cuisine" hidden><a href="assets/unity/fig-37.webp" target="_blank" rel="noopener"><img src="assets/unity/fig-37.webp" alt="Vue dans Unity de la cuisine réaménagée, avec la table au milieu de l’espace." loading="lazy" decoding="async"></a><figcaption>L’équipe a déplacé les murs, retiré ou déplacé du mobilier et ajouté la table pour dégager l’espace nécessaire au scénario. · Fig. 37</figcaption></figure>
+</div>
+</div>
+<h5>Faire correspondre les éléments physiques et virtuels</h5>
+<dl class="u16-rows"><div><dt>Leap Motion → mains virtuelles</dt><dd>Le capteur fixé au casque suit les mains. Le package Ultraleap intègre ces données dans Unity, avec des variantes pour les mains seules ou avec l’avant-bras. Occlusions, reflets et éloignement peuvent dégrader le suivi.</dd></div><div><dt>Tracker de table → recalage</dt><dd>Le tracker au pied de la table roulante pilote le repère de la table virtuelle et recale tout le décor. La table est le seul meuble tangible à positionner. Il faut laisser autour d’elle assez de place pour évoluer.</dd></div><div><dt>Tracker de poêle → modèle Unity</dt><dd>Le tracker est prévu près de la jonction du manche et du récipient. Il pilote le mouvement du modèle, dont la surface de collision interagit avec les objets virtuels.</dd></div></dl><div class="u16-gallery"><figure><a href="assets/unity/fig-13.webp" target="_blank" rel="noopener" aria-label="Agrandir : Leap Motion monté sur le casque"><img src="assets/unity/fig-13.webp" alt="Leap Motion monté sur le casque" loading="lazy" decoding="async"></a><figcaption>Leap Motion monté sur le casque · Fig. 13</figcaption></figure><figure><a href="assets/unity/fig-42.webp" target="_blank" rel="noopener" aria-label="Agrandir : Table physique et emplacement du tracker"><img src="assets/unity/fig-42.webp" alt="Table physique et emplacement du tracker" loading="lazy" decoding="async"></a><figcaption>Table physique et emplacement du tracker · Fig. 42</figcaption></figure></div><h5>Déclencher les interactions</h5>
 <p>Le steak est initialement en mode <code>Is Kinematic</code>. Quand l’opérateur désactive ce mode, l’aliment tombe et réagit aux contacts. Une <code>Input Action</code> commande l’alarme avec la barre d’espace. L’annexe du rapport explique également le branchement des actions clavier dans un script C#, avec <code>SpawnCar</code> comme exemple.</p>
 <details><summary>Galerie de fabrication et de suivi de la cuisine</summary><p>La végétation et la palissade composent un jardin low-poly visible depuis la fenêtre. Une lumière directionnelle extérieure et un spot intérieur complètent le rendu.</p><div class="u16-gallery"><figure><a href="assets/unity/fig-38.webp" target="_blank" rel="noopener" aria-label="Agrandir : Jardin"><img src="assets/unity/fig-38.webp" alt="Jardin" loading="lazy" decoding="async"></a><figcaption>Jardin · Fig. 38</figcaption></figure><figure><a href="assets/unity/fig-40.webp" target="_blank" rel="noopener" aria-label="Agrandir : Placement de la lumière directionnelle"><img src="assets/unity/fig-40.webp" alt="Placement de la lumière directionnelle" loading="lazy" decoding="async"></a><figcaption>Placement de la lumière directionnelle · Fig. 40</figcaption></figure><figure><a href="assets/unity/fig-11.webp" target="_blank" rel="noopener" aria-label="Agrandir : Montage du support"><img src="assets/unity/fig-11.webp" alt="Montage du support" loading="lazy" decoding="async"></a><figcaption>Montage du support · Fig. 11</figcaption></figure><figure><a href="assets/unity/fig-12.webp" target="_blank" rel="noopener" aria-label="Agrandir : Fixation du Leap Motion"><img src="assets/unity/fig-12.webp" alt="Fixation du Leap Motion" loading="lazy" decoding="async"></a><figcaption>Fixation du Leap Motion · Fig. 12</figcaption></figure><figure><a href="assets/unity/fig-41.webp" target="_blank" rel="noopener" aria-label="Agrandir : Import du package Ultraleap"><img src="assets/unity/fig-41.webp" alt="Import du package Ultraleap" loading="lazy" decoding="async"></a><figcaption>Import du package Ultraleap · Fig. 41</figcaption></figure><figure><a href="assets/unity/tracker-table.webp" target="_blank" rel="noopener"><img src="assets/unity/tracker-table.webp" alt="Gros plan du Vive Tracker fixé à la table." loading="lazy"></a><figcaption>Détail du tracker de table · Fig. 42</figcaption></figure></div></details></section>
 
@@ -1725,7 +1773,7 @@
 <script src="assets/js/profile-v1.js?v=1.4.1" type="module"></script>
 <script src="assets/js/profile-v13.js?v=1.7" type="module"></script>
 <script src="assets/js/projects-v17.js?v=1.9" type="module"></script>
-<script type="module" src="assets/js/pavillon.js?v=114"></script><script type="module" src="assets/js/unity.js?v=116"></script>
+<script type="module" src="assets/js/pavillon.js?v=114"></script><script type="module" src="assets/js/unity.js?v=117"></script>
 <script type="module" src="assets/js/mocap.js"></script>
 </body>
 </html>
