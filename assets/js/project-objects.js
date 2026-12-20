@@ -1,4 +1,27 @@
 const fallbackMessage = 'La 3D est indisponible sur ce navigateur. L’aperçu reste visible.';
+let viewerModule;
+
+function prepareViewer() {
+  if (!viewerModule) {
+    viewerModule = (async () => {
+      const probe = document.createElement('canvas').getContext('webgl2');
+      if (!probe) throw new Error('WebGL 2 indisponible');
+      probe.getExtension('WEBGL_lose_context')?.loseContext();
+      await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js');
+    })();
+  }
+  return viewerModule;
+}
+
+const loads = new Map();
+const nearViewport = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    nearViewport.unobserve(entry.target);
+    loads.get(entry.target)();
+    loads.delete(entry.target);
+  }
+}, {rootMargin: '160px 0px'});
 
 for (const gallery of document.querySelectorAll('[data-object-gallery]')) {
   const choices = [...gallery.querySelectorAll('[data-object-choice]')];
@@ -14,54 +37,42 @@ for (const gallery of document.querySelectorAll('[data-object-gallery]')) {
   for (const panel of panels) {
     const viewer = panel.querySelector('model-viewer');
     const stage = panel.querySelector('.object-stage');
-    const open = panel.querySelector('[data-object-load]');
+    const reset = panel.querySelector('[data-object-reset]');
     const status = panel.querySelector('[role="status"]');
 
     function fallback() {
       stage.classList.remove('object-loaded');
       viewer.setAttribute('inert', '');
       viewer.removeAttribute('src');
-      open.disabled = false;
+      reset.hidden = true;
       status.textContent = fallbackMessage;
     }
 
     viewer.addEventListener('load', () => {
       stage.classList.add('object-loaded');
       viewer.removeAttribute('inert');
-      open.disabled = false;
-      open.textContent = 'Réinitialiser la vue';
+      reset.hidden = false;
       status.textContent = 'Fais glisser pour tourner et zoome pour examiner le modèle.';
     });
 
-    viewer.addEventListener('error', () => {
-      open.textContent = 'Ouvrir en 3D';
-      fallback();
+    viewer.addEventListener('error', fallback);
+    reset.addEventListener('click', () => {
+      viewer.cameraOrbit = viewer.getAttribute('camera-orbit');
+      viewer.cameraTarget = 'auto auto auto';
+      viewer.fieldOfView = 'auto';
+      viewer.jumpCameraToGoal();
     });
 
-    open.addEventListener('click', async () => {
-      if (stage.classList.contains('object-loaded')) {
-        viewer.cameraOrbit = viewer.getAttribute('camera-orbit');
-        viewer.cameraTarget = 'auto auto auto';
-        viewer.fieldOfView = 'auto';
-        viewer.jumpCameraToGoal();
-        return;
-      }
-
-      open.disabled = true;
-      status.textContent = 'Chargement du modèle 3D…';
+    loads.set(stage, async () => {
       try {
-        const probe = document.createElement('canvas').getContext('webgl2');
-        if (!probe) {
-          fallback();
-          return;
-        }
-        probe.getExtension('WEBGL_lose_context')?.loseContext();
-        await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js');
+        await prepareViewer();
+        viewer.loading = 'eager';
         viewer.setAttribute('src', viewer.dataset.src);
       } catch {
         fallback();
       }
     });
+    nearViewport.observe(stage);
   }
 }
 
